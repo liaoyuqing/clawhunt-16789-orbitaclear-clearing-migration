@@ -1,0 +1,46 @@
+m01        G1   KILLED day-cut comparison drops the at-or-after-cutoff equality
+file=internal/orbita/types.go expected_group_failure=G1 log=/reports/ac3/mutants/m01.log
+m02        G1   KILLED jurisdiction holidays are ignored in the business-day check
+file=internal/orbita/types.go expected_group_failure=G1 log=/reports/ac3/mutants/m02.log
+m03        G1   KILLED settled cycles are no longer sealed at ingest
+file=internal/orbita/ingest.go expected_group_failure=G1 log=/reports/ac3/mutants/m03.log
+m04        G2   KILLED banker's rounding degraded to ties-away rounding
+file=internal/orbita/types.go expected_group_failure=G2 log=/reports/ac3/mutants/m04.log
+m05        G2   KILLED quote-source priority tie-break reversed
+file=internal/orbita/fx.go expected_group_failure=G2 log=/reports/ac3/mutants/m05.log
+m06        G2   KILLED currency minor-unit exponent adjustment ignored
+file=internal/orbita/types.go expected_group_failure=G2 log=/reports/ac3/mutants/m06.log
+m07        G3   KILLED netting uses raw source amounts instead of FX-converted settlement amounts
+file=internal/orbita/cycles.go expected_group_failure=G3 log=/reports/ac3/mutants/m07.log
+m08        G3   KILLED pool usage is consumed from credit banks instead of debit banks
+file=internal/orbita/cycles.go expected_group_failure=G3 log=/reports/ac3/mutants/m08.log
+m09        G3   KILLED outbox settlement amount uses the signed debit net
+file=internal/orbita/cycles.go expected_group_failure=G3 log=/reports/ac3/mutants/m09.log
+m10        G4   KILLED available liquidity ignores reserves and encumbrances
+file=internal/orbita/cycles.go expected_group_failure=G4 log=/reports/ac3/mutants/m10.log
+m11        G4   KILLED cross-currency PvP settles even when one leg is short
+file=internal/orbita/cycles.go expected_group_failure=G4 log=/reports/ac3/mutants/m11.log
+m12        G4   KILLED already-settled PvP group replay flag cleared
+file=internal/orbita/cycles.go expected_group_failure=G4 log=/reports/ac3/mutants/m12.log
+m13        G5   KILLED reversal entries duplicate the original sign instead of equal-and-opposite
+file=internal/orbita/ledger.go expected_group_failure=G5 log=/reports/ac3/mutants/m13.log
+m14        G5   KILLED append-only ledger trigger degrades to a no-op
+file=internal/orbita/store.go expected_group_failure=G5 log=/reports/ac3/mutants/m14.log
+m15        G5   KILLED outbox pass ignores extra consumer rows
+file=internal/orbita/ledger.go expected_group_failure=G5 log=/reports/ac3/mutants/m15.log
+m16        G6   KILLED dual-write to the legacy MariaDB table is skipped
+file=internal/orbita/ingest.go expected_group_failure=G6 log=/reports/ac3/mutants/m16.log
+m17        G6   KILLED backfill done flag is set when the last batch was full
+file=internal/orbita/ingest.go expected_group_failure=G6 log=/reports/ac3/mutants/m17.log
+m18        G6   KILLED backfill restarts its keyset from the beginning each batch
+file=internal/orbita/ingest.go expected_group_failure=G6 log=/reports/ac3/mutants/m18.log
+m19        G7   KILLED shadow projection also filters on requested_date instead of the shadow day
+file=internal/orbita/shadow.go expected_group_failure=G7 log=/reports/ac3/mutants/m19.log
+m20        G7   KILLED shadow comparison always reports overall pass
+file=internal/orbita/shadow.go expected_group_failure=G7 log=/reports/ac3/mutants/m20.log
+m21        G8   KILLED cutover gate ignores the minimum of ten compared groups
+file=internal/orbita/shadow.go expected_group_failure=G8 log=/reports/ac3/mutants/m21.log
+m22        G8   KILLED rollback no longer requires v3 ledger entries in the legacy mirror
+file=internal/orbita/shadow.go expected_group_failure=G8 log=/reports/ac3/mutants/m22.log
+MUTATION PASS killed=22/22 timeouts=0
+RESTORED reference solution

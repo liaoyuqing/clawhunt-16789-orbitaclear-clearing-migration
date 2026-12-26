@@ -1,0 +1,11 @@
+CHECKPOINT P0 contract ok=true checks=6 fingerprint=c798f224b1480542
+CHECKPOINT P1 currency_fx_holidays ok=true checks=2 fingerprint=0266a49fb95b67e3
+CHECKPOINT P2 ingest_and_dual_write ok=true checks=1 fingerprint=75f59d51a2f73965
+CHECKPOINT P3 netting_conservation ok=true checks=1 fingerprint=b830ee55eb2ac2bd
+CHECKPOINT P4 liquidity_gate_pvp ok=true checks=1 fingerprint=3c032b31a5e6c9cb
+CHECKPOINT P5 ledger_idempotency_reversal ok=true checks=1 fingerprint=78f5c3566d586e7a
+CHECKPOINT P6 backfill_outbox_shadow ok=true checks=2 fingerprint=f38e07aa05331c27
+CHECKPOINT P7 cutover_rollback ok=true checks=1 fingerprint=5a53d4a1c6c070d6
+CHECKPOINT P8 grading_mutation_trials_audit_packaging ok=true checks=11 fingerprint=321dd3c52c697b89
+DEPS VALID phases=9
+PHASES PASS 9/9 deps=valid

@@ -1,0 +1,218 @@
+{
+  "schema": "orbita-clear-mutants/1",
+  "expected_count": 22,
+  "tests_manifest": {
+    "verifier.py": "f34fb17159f9d0bff8884c189f2f360f8e9236105571ed7aaf3e4783f4c6cfe4",
+    "test.sh": "f673e43715c12eeb45bcd207b301782e1ca6f5ed0086271064df74a58385464f"
+  },
+  "groups": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+  ],
+  "mutants": [
+    {
+      "id": "m01",
+      "group": "G1",
+      "title": "day-cut comparison drops the at-or-after-cutoff equality",
+      "file": "internal/orbita/types.go",
+      "old": "if !local.Before(cutoffAt) {",
+      "new": "if local.After(cutoffAt) {",
+      "rationale": "An instruction created exactly at the local cutoff no longer rolls to the next business day."
+    },
+    {
+      "id": "m02",
+      "group": "G1",
+      "title": "jurisdiction holidays are ignored in the business-day check",
+      "file": "internal/orbita/types.go",
+      "old": "return !c.holidaySet[j][FmtDate(dd)]",
+      "new": "return true",
+      "rationale": "Weekend roll still works but holiday roll is removed."
+    },
+    {
+      "id": "m03",
+      "group": "G1",
+      "title": "settled cycles are no longer sealed at ingest",
+      "file": "internal/orbita/ingest.go",
+      "old": "if status == \"SETTLED\" || status == \"REVERSED\" {",
+      "new": "if status == \"REVERSED\" {",
+      "rationale": "Late arrivals target an already-settled cycle instead of rolling to the next business day."
+    },
+    {
+      "id": "m04",
+      "group": "G2",
+      "title": "banker's rounding degraded to ties-away rounding",
+      "file": "internal/orbita/types.go",
+      "old": "if cmp > 0 || (cmp == 0 && q.Bit(0) == 1) {",
+      "new": "if cmp > 0 || cmp == 0 {",
+      "rationale": "Half-even tie handling is removed for both conversion and residual rounding."
+    },
+    {
+      "id": "m05",
+      "group": "G2",
+      "title": "quote-source priority tie-break reversed",
+      "file": "internal/orbita/fx.go",
+      "old": "if r < bestRank {",
+      "new": "if r > bestRank {",
+      "rationale": "At equal effective_at the lowest-priority quote source wins instead of PRIMARY."
+    },
+    {
+      "id": "m06",
+      "group": "G2",
+      "title": "currency minor-unit exponent adjustment ignored",
+      "file": "internal/orbita/types.go",
+      "old": "diffExp := dstExp - srcExp",
+      "new": "diffExp := 0",
+      "rationale": "Zero-decimal and three-decimal currency conversions lose the 10^(dstExp-srcExp) factor."
+    },
+    {
+      "id": "m07",
+      "group": "G3",
+      "title": "netting uses raw source amounts instead of FX-converted settlement amounts",
+      "file": "internal/orbita/cycles.go",
+      "old": "SELECT payer_bank, payee_bank, settle_amount_minor, residual_micros, pvp_group",
+      "new": "SELECT payer_bank, payee_bank, source_amount_minor, residual_micros, pvp_group",
+      "rationale": "Multilateral net is computed in source currency units for cross-currency instructions."
+    },
+    {
+      "id": "m08",
+      "group": "G3",
+      "title": "pool usage is consumed from credit banks instead of debit banks",
+      "file": "internal/orbita/cycles.go",
+      "old": "\t\tif amt < 0 {\n\t\t\ttotalDebit += -amt\n\t\t\tif _, err := tx.Exec(ctx, \"UPDATE pools SET used_minor = used_minor + $3 WHERE bank=$1 AND currency=$2\", b, c.Currency, -amt); err != nil {",
+      "new": "\t\tif amt > 0 {\n\t\t\ttotalDebit += -amt\n\t\t\tif _, err := tx.Exec(ctx, \"UPDATE pools SET used_minor = used_minor + $3 WHERE bank=$1 AND currency=$2\", b, c.Currency, -amt); err != nil {",
+      "rationale": "Debit banks are not charged, so available liquidity and the used pool are wrong."
+    },
+    {
+      "id": "m09",
+      "group": "G3",
+      "title": "outbox settlement amount uses the signed debit net",
+      "file": "internal/orbita/cycles.go",
+      "old": "totalDebit += -amt\n\t\t\tif _, err := tx.Exec(ctx, \"UPDATE pools SET used_minor",
+      "new": "totalDebit += amt\n\t\t\tif _, err := tx.Exec(ctx, \"UPDATE pools SET used_minor",
+      "rationale": "The settled event carries a negative total debit, breaking the outbox sum."
+    },
+    {
+      "id": "m10",
+      "group": "G4",
+      "title": "available liquidity ignores reserves and encumbrances",
+      "file": "internal/orbita/cycles.go",
+      "old": "return p.Opening + p.Deposits - p.Reserves - p.Encumb - p.Used",
+      "new": "return p.Opening + p.Deposits - p.Used",
+      "rationale": "Reserved and encumbered funds can be spent, inflating available balance."
+    },
+    {
+      "id": "m11",
+      "group": "G4",
+      "title": "cross-currency PvP settles even when one leg is short",
+      "file": "internal/orbita/cycles.go",
+      "old": "\tif len(insufficient) > 0 {\n\t\tfor _, c := range cycles {\n\t\t\tif _, err := tx.Exec(ctx, \"UPDATE cycles SET status='SUSPENDED_LIQUIDITY', updated_at=now() WHERE cycle_id=$1\", c.CycleID); err != nil {",
+      "new": "\tif false && len(insufficient) > 0 {\n\t\tfor _, c := range cycles {\n\t\t\tif _, err := tx.Exec(ctx, \"UPDATE cycles SET status='SUSPENDED_LIQUIDITY', updated_at=now() WHERE cycle_id=$1\", c.CycleID); err != nil {",
+      "rationale": "The all-or-nothing liquidity check is bypassed; legs settle despite a shortfall."
+    },
+    {
+      "id": "m12",
+      "group": "G4",
+      "title": "already-settled PvP group replay flag cleared",
+      "file": "internal/orbita/cycles.go",
+      "old": "return map[string]any{\"group\": group, \"cycles\": out, \"replay\": true}, nil",
+      "new": "return map[string]any{\"group\": group, \"cycles\": out, \"replay\": false}, nil",
+      "rationale": "Idempotent replay of a settled PvP group is reported as a fresh settlement."
+    },
+    {
+      "id": "m13",
+      "group": "G5",
+      "title": "reversal entries duplicate the original sign instead of equal-and-opposite",
+      "file": "internal/orbita/ledger.go",
+      "old": "entryID, cid, c.Jurisdiction, c.Currency, c.SettlementDate, o.bank, -o.amt, o.entry); err != nil {",
+      "new": "entryID, cid, c.Jurisdiction, c.Currency, c.SettlementDate, o.bank, o.amt, o.entry); err != nil {",
+      "rationale": "Reversal rows double the balance instead of neutralizing it."
+    },
+    {
+      "id": "m14",
+      "group": "G5",
+      "title": "append-only ledger trigger degrades to a no-op",
+      "file": "internal/orbita/store.go",
+      "old": "BEGIN RAISE EXCEPTION 'ledger_entries is append-only'; END;",
+      "new": "BEGIN RETURN NEW; END;",
+      "rationale": "PostgreSQL no longer rejects UPDATE and DELETE on ledger_entries."
+    },
+    {
+      "id": "m15",
+      "group": "G5",
+      "title": "outbox pass ignores extra consumer rows",
+      "file": "internal/orbita/ledger.go",
+      "old": "pass := missing == 0 && extra == 0 && appliedSum == expectedSum",
+      "new": "pass := missing == 0 && appliedSum == expectedSum",
+      "rationale": "Extra applied events no longer fail the consumer audit."
+    },
+    {
+      "id": "m16",
+      "group": "G6",
+      "title": "dual-write to the legacy MariaDB table is skipped",
+      "file": "internal/orbita/ingest.go",
+      "old": "if writeLegacy && route == \"DUAL\" && status == \"ACCEPTED\" {",
+      "new": "if false && writeLegacy && route == \"DUAL\" && status == \"ACCEPTED\" {",
+      "rationale": "New accepted DUAL-mode instructions never reach legacy_instructions."
+    },
+    {
+      "id": "m17",
+      "group": "G6",
+      "title": "backfill done flag is set when the last batch was full",
+      "file": "internal/orbita/ingest.go",
+      "old": "more := len(list) == batch\n\tdone = !more",
+      "new": "more := len(list) == batch\n\tdone = more",
+      "rationale": "Backfill terminates early on a full page and never reports completion on a short page."
+    },
+    {
+      "id": "m18",
+      "group": "G6",
+      "title": "backfill restarts its keyset from the beginning each batch",
+      "file": "internal/orbita/ingest.go",
+      "old": "\terr := s.PG.QueryRow(ctx, \"SELECT last_legacy_id, done FROM backfill_state WHERE id=1\").Scan(&last, &done)\n\tif errors.Is(err, pgx.ErrNoRows) {",
+      "new": "\terr := s.PG.QueryRow(ctx, \"SELECT last_legacy_id, done FROM backfill_state WHERE id=1\").Scan(&last, &done)\n\tlast = \"\"\n\tif errors.Is(err, pgx.ErrNoRows) {",
+      "rationale": "Persisted keyset progress is ignored so every batch rescans the first rows and stalls."
+    },
+    {
+      "id": "m19",
+      "group": "G7",
+      "title": "shadow projection also filters on requested_date instead of the shadow day",
+      "file": "internal/orbita/shadow.go",
+      "old": "if FmtDate(shadowDate) != dateStr {",
+      "new": "if FmtDate(shadowDate) != dateStr || FmtDate(reqDate) != dateStr {",
+      "rationale": "Instructions whose requested date differs from the rolled shadow day vanish from the v3 projection."
+    },
+    {
+      "id": "m20",
+      "group": "G7",
+      "title": "shadow comparison always reports overall pass",
+      "file": "internal/orbita/shadow.go",
+      "old": "overall := len(allMismatches) == 0",
+      "new": "overall := true",
+      "rationale": "Mismatches are listed but the top-level pass flag ignores them."
+    },
+    {
+      "id": "m21",
+      "group": "G8",
+      "title": "cutover gate ignores the minimum of ten compared groups",
+      "file": "internal/orbita/shadow.go",
+      "old": "if len(missing) > 0 || len(failed) > 0 || totalGroups < 10 {",
+      "new": "if len(missing) > 0 || len(failed) > 0 {",
+      "rationale": "A jurisdiction with zero compared shadow groups can be promoted to V3."
+    },
+    {
+      "id": "m22",
+      "group": "G8",
+      "title": "rollback no longer requires v3 ledger entries in the legacy mirror",
+      "file": "internal/orbita/shadow.go",
+      "old": "\tif len(missing) > 0 {\n\t\tsample := missing",
+      "new": "\tif false && len(missing) > 0 {\n\t\tsample := missing",
+      "rationale": "Rollback flips routing to LEGACY without reverse-syncing or prechecking pending v3 entries."
+    }
+  ]
+}

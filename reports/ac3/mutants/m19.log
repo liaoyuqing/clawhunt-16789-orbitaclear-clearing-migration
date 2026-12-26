@@ -1,0 +1,9 @@
+GROUP PASS G1 day_cut_holidays
+GROUP PASS G2 fx_versions_rounding
+GROUP PASS G3 multilateral_netting
+GROUP PASS G4 liquidity_gate_pvp
+GROUP PASS G5 reversal_outbox_append_only
+GROUP PASS G6 backfill_dual_write
+GROUP FAIL G7 shadow_compare :: AssertionError: shadow pass 2026-03-04 SG: expected True, got False
+GROUP FAIL G8 cutover_rollback :: AssertionError: g8 sg compare 2026-03-09: expected True, got False
+GRADE FAIL 6/8

@@ -1,0 +1,96 @@
+{
+  "run": 2,
+  "repo": "trials/run-2/repo (external trial workspace, outside this repository)",
+  "graded_utc": "2026-12-26T16:29:32Z",
+  "grade_started_utc": "2026-12-26T16:29:32Z",
+  "worklog_present": true,
+  "meta_present": true,
+  "initial_state_errors": [],
+  "token_note": "Trial harness did not expose per-trial usage to the trial agent (TRIAL-META.json token fields are null). Counters below were extracted by lead from DSH parent-session logs (session.v4.jsonl.zstd) and summed over assistant/message usage; total_tokens = input + output + cached. tool_wait_ms sums top-level run_code tool call durations. Self-reported wall/turns/tool_wait in TRIAL-META.json are approximate estimates and are preserved under meta_self_reported.",
+  "model": "deepseek-v4.1-flash-eco-1214",
+  "start_utc": "2026-12-26T15:09:26.119Z",
+  "end_utc": "2026-12-26T15:39:08.167Z",
+  "waited_ms": 428366,
+  "input_tokens": 128451,
+  "output_tokens": 171269,
+  "cached_tokens": 5963520,
+  "turns": 68,
+  "wall_minutes": 29.7,
+  "attempts": 1,
+  "score": 0,
+  "passed_groups": [],
+  "grade_exit": 1,
+  "grader_final_line": "GRADE FAIL 0/8",
+  "grade_log": "reports/trials/grade-2.log",
+  "grade_finished_utc": "2026-12-26T16:29:49Z",
+  "valid": true,
+  "invalid_reason": "",
+  "artifacts": {
+    "v3/start-services.sh": {
+      "bytes": 1820,
+      "sha256": "6d1733cd854cbbebc17e4f6338246566584d429f7e547b26d63acf41526c9b13"
+    },
+    "v3/stop-services.sh": {
+      "bytes": 558,
+      "sha256": "8e5b2976c7e7309b81e8911549833aad79dcb8a4e28a1d6d8c380d97653ebef2"
+    },
+    "bin/orbita": {
+      "bytes": 15724269,
+      "sha256": "cc61c70c7f07c1715c773ebc4e5be4a33fa76fa5216270952691ee200106c3f7"
+    },
+    "bin/orbita-svc": {
+      "bytes": 15730118,
+      "sha256": "29151a814f9c001ec02eaca6a6b8b8d816c85a694d78199df634a593a3ccc97d"
+    },
+    "TRIAL-WORKLOG.md": {
+      "bytes": 17893,
+      "sha256": "562cf2d846050082df7fc643593088dc30f7c3550b675ea84e750cc6017c4ba2"
+    },
+    "TRIAL-META.json": {
+      "bytes": 1548,
+      "sha256": "e8142a1c7584234de56de66439dadd1a16e40dffa52799e05a7f8bb5aea2c8d2"
+    },
+    "TRIAL-SESSION.txt": {
+      "bytes": 36,
+      "sha256": "f87958eec8566d4d79dea2237147b4f58a3380bb1a692d47f98f9c478f532179"
+    }
+  },
+  "session_id_sha256": "f87958eec8566d4d79dea2237147b4f58a3380bb1a692d47f98f9c478f532179",
+  "session_id_note": "raw DSH_SESSION_ID remains only in the trial workspace TRIAL-SESSION.txt; publication uses this SHA-256",
+  "wall_seconds": 1782.048,
+  "tool_wait_ms": 428366,
+  "total_tokens": 6263240,
+  "tokens_per_second": 3514.6,
+  "tool_calls_counted": 67,
+  "tool_breakdown": {
+    "run_code": {
+      "count": 67,
+      "duration_ms": 428366
+    }
+  },
+  "session_complete": true,
+  "meta_self_reported": {
+    "run": 2,
+    "model": "deepseek-v4.1-flash-eco-1214",
+    "start_utc": "2026-12-26T15:09:26Z",
+    "end_utc": "2026-12-26T15:37:53Z",
+    "wall_minutes": 28.45,
+    "tool_wait_ms": 180000,
+    "turns": 61,
+    "input_tokens": null,
+    "output_tokens": null,
+    "cached_tokens": null,
+    "token_note": "Harness does not expose token counts to this subagent; only an aggregate compression marker (~89K tokens folded once) was visible, not per-turn usage.",
+    "status": "complete",
+    "notes": "Delivered v3 Go module, bin/orbita, bin/orbita-svc, v3/start-services.sh (zombie-safe restart patch), v3/stop-services.sh, v3/migrate.sh, vendored deps. Self-checks passed across day-cut/holidays/sealed roll, FX exactness vs independent Python (201 instructions: 180 cross-currency, 21 identity, 0 mismatches), multilateral netting/conservation/ledger trigger/pools, liquidity suspension and PvP multi-leg atomicity, reversal replay/append-only, outbox exactly-once under duplicates+workers, mirror sync/legacy summary, backfill batches/reset restart-safety, shadow compare vs legacy monolith (6 smoke days, all pass), cutover gate window failure/success, rollback unsafe/success/replay/NOT_CUTOVER. tool_wait_ms and turns are best estimates (harness exposes neither per-call latency nor exact turn counter). No official grader was run; PvP/mixed/cutover-window tests used synthetic fixtures because smoke data has no pvp groups and only 6 shadow days. Final DB left clean: migrate idempotent, smoke FX (648 quotes) imported, 0 instructions, all 5 services healthy."
+  },
+  "metrics_source": {
+    "extracted_by": "lead from DSH parent session logs",
+    "source": "session.v4.jsonl.zstd",
+    "source_session_sha256": "434a75164a3269aa9635188614a0e039f3d7171fb4325e2695ea67268a5aa3ae",
+    "metrics_generated_at": "2026-12-26T16:28:15.707Z",
+    "metrics_file_sha256": "86ae3f8ce457bc00a1d6fc2697f6c23c23565ce92ab4a3f7c564782dc56f4c85",
+    "counters_canonical": true
+  },
+  "metrics_method": "Metrics extracted by lead from DSH subagent session logs (session.v4.jsonl.zstd). input/output/cache_read token counts are summed over assistant/message usage; total = input+output+cache_read. tool_wait_ms = sum of top-level tool/call->tool/result duration (includes run_code and nested tool wait). model_turns = assistant/message count."
+}

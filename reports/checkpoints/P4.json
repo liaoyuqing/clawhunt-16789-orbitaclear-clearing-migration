@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "actual": "g4 passed on the live stack",
+      "expected": "G4 passes",
+      "name": "G4 liquidity gate and all-or-nothing cross-currency PvP",
+      "ok": true
+    }
+  ],
+  "dep_fingerprints": {
+    "P3": "b830ee55eb2ac2bdd3e955b28cf9b140b3a7254d0053211b4554573ad575a5c5"
+  },
+  "depends_on": [
+    "P3"
+  ],
+  "elapsed_ms": 500,
+  "fingerprint": "3c032b31a5e6c9cbc2beabd916823560e0e0ae5abc3ee5a30ebd52e54bc6980b",
+  "name": "liquidity_gate_pvp",
+  "ok": true,
+  "phase": "P4",
+  "prev_fingerprint": "b830ee55eb2ac2bdd3e955b28cf9b140b3a7254d0053211b4554573ad575a5c5",
+  "started_utc": "2026-12-26T16:51:20Z"
+}

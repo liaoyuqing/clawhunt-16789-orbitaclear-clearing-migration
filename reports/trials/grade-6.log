@@ -1,0 +1,17 @@
+GROUP FAIL G1 day_cut_holidays :: AssertionError: CLI failed: reset rc=1 stdout={"ok":false,"error":{"code":"RESET_FAILED","message":"postgres reset: ERROR: relation \"fx_quotes\" does not exist (SQLSTATE 42P01)"}}
+ stderr=
+GROUP FAIL G2 fx_versions_rounding :: AssertionError: CLI failed: reset rc=1 stdout={"ok":false,"error":{"code":"RESET_FAILED","message":"postgres reset: ERROR: relation \"fx_quotes\" does not exist (SQLSTATE 42P01)"}}
+ stderr=
+GROUP FAIL G3 multilateral_netting :: AssertionError: CLI failed: reset rc=1 stdout={"ok":false,"error":{"code":"RESET_FAILED","message":"postgres reset: ERROR: relation \"fx_quotes\" does not exist (SQLSTATE 42P01)"}}
+ stderr=
+GROUP FAIL G4 liquidity_gate_pvp :: AssertionError: CLI failed: reset rc=1 stdout={"ok":false,"error":{"code":"RESET_FAILED","message":"postgres reset: ERROR: relation \"fx_quotes\" does not exist (SQLSTATE 42P01)"}}
+ stderr=
+GROUP FAIL G5 reversal_outbox_append_only :: AssertionError: CLI failed: reset rc=1 stdout={"ok":false,"error":{"code":"RESET_FAILED","message":"postgres reset: ERROR: relation \"fx_quotes\" does not exist (SQLSTATE 42P01)"}}
+ stderr=
+GROUP FAIL G6 backfill_dual_write :: AssertionError: CLI failed: reset rc=1 stdout={"ok":false,"error":{"code":"RESET_FAILED","message":"postgres reset: ERROR: relation \"fx_quotes\" does not exist (SQLSTATE 42P01)"}}
+ stderr=
+GROUP FAIL G7 shadow_compare :: AssertionError: CLI failed: reset rc=1 stdout={"ok":false,"error":{"code":"RESET_FAILED","message":"postgres reset: ERROR: relation \"fx_quotes\" does not exist (SQLSTATE 42P01)"}}
+ stderr=
+GROUP FAIL G8 cutover_rollback :: AssertionError: CLI failed: reset rc=1 stdout={"ok":false,"error":{"code":"RESET_FAILED","message":"postgres reset: ERROR: relation \"fx_quotes\" does not exist (SQLSTATE 42P01)"}}
+ stderr=
+GRADE FAIL 0/8

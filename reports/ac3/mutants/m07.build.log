@@ -1,0 +1,1 @@
+APPLIED m07 netting uses raw source amounts instead of FX-converted settlement amounts file=internal/orbita/cycles.go

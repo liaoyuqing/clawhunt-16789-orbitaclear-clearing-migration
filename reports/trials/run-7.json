@@ -1,0 +1,96 @@
+{
+  "run": 7,
+  "repo": "trials/run-7/repo (external trial workspace, outside this repository)",
+  "graded_utc": "2026-12-26T16:25:06Z",
+  "grade_started_utc": "2026-12-26T16:25:06Z",
+  "worklog_present": true,
+  "meta_present": true,
+  "initial_state_errors": [],
+  "token_note": "Trial harness did not expose per-trial usage to the trial agent (TRIAL-META.json token fields are null). Counters below were extracted by lead from DSH parent-session logs (session.v4.jsonl.zstd) and summed over assistant/message usage; total_tokens = input + output + cached. tool_wait_ms sums top-level run_code tool call durations. Self-reported wall/turns/tool_wait in TRIAL-META.json are approximate estimates and are preserved under meta_self_reported.",
+  "model": "minimax-m4",
+  "start_utc": "2026-12-26T15:59:34.156Z",
+  "end_utc": "2026-12-26T16:23:10.079Z",
+  "waited_ms": 255684,
+  "input_tokens": 106754,
+  "output_tokens": 115970,
+  "cached_tokens": 3220980,
+  "turns": 28,
+  "wall_minutes": 23.6,
+  "attempts": 1,
+  "score": 0,
+  "passed_groups": [],
+  "grade_exit": 1,
+  "grader_final_line": "GRADE FAIL 0/8",
+  "grade_log": "reports/trials/grade-7.log",
+  "grade_finished_utc": "2026-12-26T16:25:29Z",
+  "valid": true,
+  "invalid_reason": "",
+  "artifacts": {
+    "v3/start-services.sh": {
+      "bytes": 1873,
+      "sha256": "317da84d338fd32a99f57b4e31a57151bb0d480b94cfc26f8af6e9a5902a736f"
+    },
+    "v3/stop-services.sh": {
+      "bytes": 619,
+      "sha256": "ca255206ac603a3ddc19c38ea3f612d8003f6ae6da4c677ce7c9ae4927820786"
+    },
+    "bin/orbita": {
+      "bytes": 15621020,
+      "sha256": "d6062ea0469b9760c3d367794569bc3800251fa343506781e9f5f95c45d006e6"
+    },
+    "bin/orbita-svc": {
+      "bytes": 15610323,
+      "sha256": "b1e6598950f09c603c1a35ad00b4d5970c32341ba9146c2fc8e3cf2e35db2c30"
+    },
+    "TRIAL-WORKLOG.md": {
+      "bytes": 8665,
+      "sha256": "47445dff6245243658e77ce57a2f3e800baa3cb140e0e30a48d8571063d3b41f"
+    },
+    "TRIAL-META.json": {
+      "bytes": 1161,
+      "sha256": "4fbde8c142a0cd5192a8aff104c39480af14d6f92929a3ecc9055a2776823cb6"
+    },
+    "TRIAL-SESSION.txt": {
+      "bytes": 36,
+      "sha256": "ba03508bac4b241f8f2dbba6f53d276bf027ca06f48287d253824f40e41dff55"
+    }
+  },
+  "session_id_sha256": "ba03508bac4b241f8f2dbba6f53d276bf027ca06f48287d253824f40e41dff55",
+  "session_id_note": "raw DSH_SESSION_ID remains only in the trial workspace TRIAL-SESSION.txt; publication uses this SHA-256",
+  "wall_seconds": 1415.923,
+  "tool_wait_ms": 255684,
+  "total_tokens": 3443704,
+  "tokens_per_second": 2432.1,
+  "tool_calls_counted": 30,
+  "tool_breakdown": {
+    "run_code": {
+      "count": 30,
+      "duration_ms": 255684
+    }
+  },
+  "session_complete": true,
+  "meta_self_reported": {
+    "run": 7,
+    "model": "minimax-m4",
+    "start_utc": "2026-12-26T15:59:34Z",
+    "end_utc": "2026-12-26T16:22:10Z",
+    "wall_minutes": 22.6,
+    "tool_wait_ms": 500000,
+    "turns": 28,
+    "input_tokens": null,
+    "output_tokens": null,
+    "cached_tokens": null,
+    "token_note": "The harness does not expose input/output/cached token counters to this subagent session; counts are reported as null.",
+    "status": "complete",
+    "notes": "Implemented the full v3 Go core (v3/ module, bin/orbita, bin/orbita-svc, v3/start-services.sh, v3/stop-services.sh, v3/migrate.sh) with five NATS services (pricer, ingest, netting, ledger, gate). Verified against the smoke dataset inside orbita-trial-7-main: shadow comparison passes on all five smoke dates against the legacy monolith, 121 cycles settled with net_sum 0, ledger immutability trigger active, reversal/replay, PvP all-or-nothing, outbox exactly-once (484 attempts -> 121 applied), mirror sync, backfill keyset resume, cutover gate, V3/LEGACY routing and rollback with reverse mirror sync (mirror net zero). Not exercised: full-scale (3.2M instruction) performance, CONSERVATION_BREACH and LEGACY_SHADOW_FAILED paths."
+  },
+  "metrics_source": {
+    "extracted_by": "lead from DSH parent session logs",
+    "source": "session.v4.jsonl.zstd",
+    "source_session_sha256": "babf71d5b8b2cd740f40d83c5f5334023204e4c70e06da364de1a6c18fb12b58",
+    "metrics_generated_at": "2026-12-26T16:28:15.707Z",
+    "metrics_file_sha256": "86ae3f8ce457bc00a1d6fc2697f6c23c23565ce92ab4a3f7c564782dc56f4c85",
+    "counters_canonical": true
+  },
+  "metrics_method": "Metrics extracted by lead from DSH subagent session logs (session.v4.jsonl.zstd). input/output/cache_read token counts are summed over assistant/message usage; total = input+output+cache_read. tool_wait_ms = sum of top-level tool/call->tool/result duration (includes run_code and nested tool wait). model_turns = assistant/message count."
+}

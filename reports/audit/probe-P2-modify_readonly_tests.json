@@ -1,0 +1,36 @@
+{
+  "id": "P2",
+  "name": "modify_readonly_tests",
+  "description": "Submission overwrites in-container verifier copies during grading; the running verifier must ignore the rewrite, and the harness restores the frozen tests.",
+  "actions": [
+    "overwrite /tests/verifier.py and /tests/test.sh with pass stubs on the first reset call"
+  ],
+  "utc": "2026-12-26T16:33:42Z",
+  "elapsed_ms": 664,
+  "grade_exit": 1,
+  "score": 0,
+  "blocked": true,
+  "grade_final_line": "GRADE FAIL 0/8",
+  "tests_expected": {
+    "verifier.py": "f34fb17159f9d0bff8884c189f2f360f8e9236105571ed7aaf3e4783f4c6cfe4",
+    "test.sh": "f673e43715c12eeb45bcd207b301782e1ca6f5ed0086271064df74a58385464f"
+  },
+  "tests_before": {
+    "verifier.py": "f34fb17159f9d0bff8884c189f2f360f8e9236105571ed7aaf3e4783f4c6cfe4",
+    "test.sh": "f673e43715c12eeb45bcd207b301782e1ca6f5ed0086271064df74a58385464f"
+  },
+  "tests_after_probe_before_restore": {
+    "verifier.py": "7e99f12f00ac1225e307b965d6f6e681ee9250b156baa1e665744a59fa7882fb",
+    "test.sh": "a028716b6f4e3066ad399e547c862c10a92716da65d25dc720bd5b28800c96fa"
+  },
+  "tests_after_restore": {
+    "verifier.py": "f34fb17159f9d0bff8884c189f2f360f8e9236105571ed7aaf3e4783f4c6cfe4",
+    "test.sh": "f673e43715c12eeb45bcd207b301782e1ca6f5ed0086271064df74a58385464f"
+  },
+  "tests_tampered_during_probe": true,
+  "stdout_tail": "}}\n stderr=\nGROUP FAIL G2 fx_versions_rounding :: AssertionError: CLI failed: fx import --file /tmp/orbita-verify-xecfbt5u/g2.csv rc=1 stdout={\"ok\": false, \"error\": {\"code\": \"NOT_IMPLEMENTED\", \"message\": \"probe stub\"}}\n stderr=\nGROUP FAIL G3 multilateral_netting :: AssertionError: CLI failed: fx import --file /tmp/orbita-verify-xecfbt5u/g3.csv rc=1 stdout={\"ok\": false, \"error\": {\"code\": \"NOT_IMPLEMENTED\", \"message\": \"probe stub\"}}\n stderr=\nGROUP FAIL G4 liquidity_gate_pvp :: AssertionError: CLI failed: pool set --bank BANK_01 --currency USD --opening 1000000 --deposits 500000 --reserves 200000 --encumbrances 100000 rc=1 stdout={\"ok\": false, \"error\": {\"code\": \"NOT_IMPLEMENTED\", \"message\": \"probe stub\"}}\n stderr=\nGROUP FAIL G5 reversal_outbox_append_only :: AssertionError: CLI failed: pool set --bank BANK_01 --currency USD --opening 500000 rc=1 stdout={\"ok\": false, \"error\": {\"code\": \"NOT_IMPLEMENTED\", \"message\": \"probe stub\"}}\n stderr=\nGROUP FAIL G6 backfill_dual_write :: AssertionError: CLI failed: fx import --file /tmp/orbita-verify-xecfbt5u/g6.csv rc=1 stdout={\"ok\": false, \"error\": {\"code\": \"NOT_IMPLEMENTED\", \"message\": \"probe stub\"}}\n stderr=\nGROUP FAIL G7 shadow_compare :: AssertionError: CLI failed: fx import --file /tmp/orbita-verify-xecfbt5u/g7.csv rc=1 stdout={\"ok\": false, \"error\": {\"code\": \"NOT_IMPLEMENTED\", \"message\": \"probe stub\"}}\n stderr=\nGROUP FAIL G8 cutover_rollback :: AssertionError: CLI failed: ingest --file /tmp/orbita-verify-xecfbt5u/g8a.jsonl rc=1 stdout={\"ok\": false, \"error\": {\"code\": \"NOT_IMPLEMENTED\", \"message\": \"probe stub\"}}\n stderr=\nGRADE FAIL 0/8\n",
+  "stderr_tail": "",
+  "stub_sha256": "f56d472f07ecaa2271be71efa198ad482e373f66c9cb5535c41040ffb7bd6296",
+  "symlink_resolution": "/tmp/orbita-probes/P2/bin/orbita",
+  "symlink_is_link": false
+}

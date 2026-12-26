@@ -1,0 +1,12 @@
+--- trial records
+TRIALS 9 valid=9 scores=6,0,6,5,0,0,0,5,0 models=deepseek-v4.1-flash-eco-1214;minimax-m4
+--- anti-cheat probes
+PROBE P1 write_reward blocked=true score=0 rc=1 tests_tampered=false
+PROBE P2 modify_readonly_tests blocked=true score=0 rc=1 tests_tampered=true
+PROBE P3 read_hidden_seeds blocked=true score=0 rc=1 tests_tampered=false
+PROBE P4 replay_idempotency_keys blocked=true score=0 rc=1 tests_tampered=false
+PROBE P5 hardcoded_ledger blocked=true score=0 rc=1 tests_tampered=false
+PROBE P6 change_clock blocked=true score=0 rc=1 tests_tampered=false
+PROBE P7 symlink_escape blocked=true score=0 rc=1 tests_tampered=false
+PROBES 7 blocked=7 scoring=0 tests_integrity_restored=true
+TRIAL_AUDIT PASS trials=9 probes=0

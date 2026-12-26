@@ -1,0 +1,9 @@
+GROUP PASS G1 day_cut_holidays
+GROUP PASS G2 fx_versions_rounding
+GROUP FAIL G3 multilateral_netting :: AssertionError: pool B1 USD: field used_minor expected 265000, got 0
+GROUP FAIL G4 liquidity_gate_pvp :: AssertionError: g4 first pool: field used_minor expected 500000, got 0
+GROUP FAIL G5 reversal_outbox_append_only :: AssertionError: g5 pool after c1: field used_minor expected 400000, got 0
+GROUP PASS G6 backfill_dual_write
+GROUP PASS G7 shadow_compare
+GROUP PASS G8 cutover_rollback
+GRADE FAIL 5/8

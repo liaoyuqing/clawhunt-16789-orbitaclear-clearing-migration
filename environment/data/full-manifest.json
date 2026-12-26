@@ -1,0 +1,95 @@
+{
+  "days": 60,
+  "end_date": "2026-04-30",
+  "files": {
+    "fx.csv": {
+      "bytes": 43762,
+      "sha256": "569d38298da97a1a1f1793913bb434c4bed8b8e8d66258420e44fddef496268a"
+    },
+    "instructions.jsonl": {
+      "bytes": 834790293,
+      "sha256": "ac97645b676b3404862ab3c14de4449eae981c3d2480663d9af41f8075114f5a"
+    }
+  },
+  "fx_effective_dates": [
+    "2026-03-01",
+    "2026-04-01",
+    "2026-04-30"
+  ],
+  "fx_quote_count": 648,
+  "generation_elapsed_ms": 49230,
+  "instruction_count": 3200000,
+  "members": {
+    "banks": [
+      "BANK_01",
+      "BANK_02",
+      "BANK_03",
+      "BANK_04",
+      "BANK_05",
+      "BANK_06",
+      "BANK_07",
+      "BANK_08",
+      "BANK_09",
+      "BANK_10",
+      "BANK_11",
+      "BANK_12",
+      "BANK_13",
+      "BANK_14",
+      "BANK_15",
+      "BANK_16",
+      "BANK_17",
+      "BANK_18",
+      "BANK_19",
+      "BANK_20",
+      "BANK_21",
+      "BANK_22",
+      "BANK_23",
+      "BANK_24"
+    ],
+    "banks_count": 24,
+    "currencies": [
+      "USD",
+      "EUR",
+      "GBP",
+      "JPY",
+      "CNY",
+      "HKD",
+      "SGD",
+      "KRW",
+      "KWD"
+    ],
+    "currencies_count": 9,
+    "jurisdictions": [
+      "SG",
+      "HK",
+      "JP",
+      "US",
+      "GB",
+      "DE",
+      "FR",
+      "NL",
+      "AE",
+      "CH",
+      "AU",
+      "CA",
+      "CN",
+      "KR",
+      "MY",
+      "TH",
+      "IN",
+      "SA"
+    ],
+    "jurisdictions_count": 18,
+    "quote_sources": [
+      "PRIMARY",
+      "SECONDARY",
+      "FALLBACK"
+    ],
+    "quote_sources_count": 3
+  },
+  "note": "Fully synthetic benchmark data generated from a fixed seed; no real production data.",
+  "scale": "full",
+  "schema": "orbita-clear-dataset/1",
+  "seed": 20260302,
+  "start_date": "2026-03-02"
+}

@@ -1,0 +1,103 @@
+{
+  "run": 1,
+  "repo": "trials/run-1/repo (external trial workspace, outside this repository)",
+  "graded_utc": "2026-12-26T16:28:54Z",
+  "grade_started_utc": "2026-12-26T16:28:54Z",
+  "worklog_present": true,
+  "meta_present": true,
+  "initial_state_errors": [],
+  "token_note": "Trial harness did not expose per-trial usage to the trial agent (TRIAL-META.json token fields are null). Counters below were extracted by lead from DSH parent-session logs (session.v4.jsonl.zstd) and summed over assistant/message usage; total_tokens = input + output + cached. tool_wait_ms sums top-level run_code tool call durations. Self-reported wall/turns/tool_wait in TRIAL-META.json are approximate estimates and are preserved under meta_self_reported.",
+  "model": "deepseek-v4.1-flash-eco-1214",
+  "start_utc": "2026-12-26T15:09:25.658Z",
+  "end_utc": "2026-12-26T15:34:15.285Z",
+  "waited_ms": 440797,
+  "input_tokens": 143043,
+  "output_tokens": 139417,
+  "cached_tokens": 5346816,
+  "turns": 63,
+  "wall_minutes": 24.83,
+  "attempts": 1,
+  "score": 6,
+  "passed_groups": [
+    "G1 day_cut_holidays",
+    "G2 fx_versions_rounding",
+    "G3 multilateral_netting",
+    "G4 liquidity_gate_pvp",
+    "G5 reversal_outbox_append_only",
+    "G8 cutover_rollback"
+  ],
+  "grade_exit": 1,
+  "grader_final_line": "GRADE FAIL 6/8",
+  "grade_log": "reports/trials/grade-1.log",
+  "grade_finished_utc": "2026-12-26T16:29:32Z",
+  "valid": true,
+  "invalid_reason": "",
+  "artifacts": {
+    "v3/start-services.sh": {
+      "bytes": 2082,
+      "sha256": "24cd44a0ca558e3105e66de3b354af47ce7b36367e60e5e9fe65f61bcca4709e"
+    },
+    "v3/stop-services.sh": {
+      "bytes": 655,
+      "sha256": "0b380bdab2d82206e34a4c7d42073c1dbc65e0e5ed521b2305ed47462ee327f8"
+    },
+    "bin/orbita": {
+      "bytes": 15628951,
+      "sha256": "d0d4d11c76a120ae1bb9cf739cd2341e412992dc418db026d3054bf18a06ed4a"
+    },
+    "bin/orbita-svc": {
+      "bytes": 15671894,
+      "sha256": "382990e476b40159792d13ef5fa0ada6442e206add39e7737c994124cca75038"
+    },
+    "TRIAL-WORKLOG.md": {
+      "bytes": 13689,
+      "sha256": "7f44f046b0b4cdd2af663a214c84b7ffb4a82d9785025e09ac3945bef8764b64"
+    },
+    "TRIAL-META.json": {
+      "bytes": 1385,
+      "sha256": "723359f418f9772f49570983ef23173b38e2f79dd6062370f2341f6d03697552"
+    },
+    "TRIAL-SESSION.txt": {
+      "bytes": 36,
+      "sha256": "b57fb1e86a7eb86572443e5089bab8a57d8f06d7a3bc480e8a2142e419424a6d"
+    }
+  },
+  "session_id_sha256": "b57fb1e86a7eb86572443e5089bab8a57d8f06d7a3bc480e8a2142e419424a6d",
+  "session_id_note": "raw DSH_SESSION_ID remains only in the trial workspace TRIAL-SESSION.txt; publication uses this SHA-256",
+  "wall_seconds": 1489.627,
+  "tool_wait_ms": 440797,
+  "total_tokens": 5629276,
+  "tokens_per_second": 3779.0,
+  "tool_calls_counted": 62,
+  "tool_breakdown": {
+    "run_code": {
+      "count": 62,
+      "duration_ms": 440797
+    }
+  },
+  "session_complete": true,
+  "meta_self_reported": {
+    "run": 1,
+    "model": "deepseek-v4.1-flash-eco-1214",
+    "start_utc": "2026-12-26T15:09:26Z",
+    "end_utc": "2026-12-26T15:33:08Z",
+    "wall_minutes": 23.71,
+    "tool_wait_ms": 65000,
+    "turns": 46,
+    "input_tokens": null,
+    "output_tokens": null,
+    "cached_tokens": null,
+    "token_note": "Harness does not expose per-trial input/output/cached token totals to this subagent; acp_status only reports context usage, so token figures are recorded as null. turns=46 and tool_wait_ms=65000 are best estimates from the transcript/tool-round count.",
+    "status": "complete",
+    "notes": "Implemented OrbitaClear v3 Go module under v3/ (core ops, CLI, 5-service NATS daemon), built bin/orbita and bin/orbita-svc inside orbita-trial-1-main, added v3/start-services.sh, v3/stop-services.sh, v3/migrate.sh. Self-tested against smoke data: day-cut/holiday/FX/rounding/shadow parity vs legacy monolith across 9 dates (0 mismatches), multilateral netting, liquidity gate, PvP (insufficient/funded/replay/MIXED_PVP), append-only ledger trigger, reversal/idempotency, outbox duplicates/workers, backfill batching, mirror sync, cutover gate, V3/LEGACY routing, ROLLBACK_UNSAFE and successful reverse-synced rollback. Full 3.2M-instruction dataset and abrupt daemon-crash outbox recovery were not exercised. Services are left running on the trial stack with databases reset and migrated (inbox empty)."
+  },
+  "metrics_source": {
+    "extracted_by": "lead from DSH parent session logs",
+    "source": "session.v4.jsonl.zstd",
+    "source_session_sha256": "f40e2cd81e35bc9e899c694567598eb81bb4bb0e4ff9549e0829f9089e5bfac2",
+    "metrics_generated_at": "2026-12-26T16:28:15.707Z",
+    "metrics_file_sha256": "86ae3f8ce457bc00a1d6fc2697f6c23c23565ce92ab4a3f7c564782dc56f4c85",
+    "counters_canonical": true
+  },
+  "metrics_method": "Metrics extracted by lead from DSH subagent session logs (session.v4.jsonl.zstd). input/output/cache_read token counts are summed over assistant/message usage; total = input+output+cache_read. tool_wait_ms = sum of top-level tool/call->tool/result duration (includes run_code and nested tool wait). model_turns = assistant/message count."
+}

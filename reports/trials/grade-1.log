@@ -1,0 +1,9 @@
+GROUP PASS G1 day_cut_holidays
+GROUP PASS G2 fx_versions_rounding
+GROUP PASS G3 multilateral_netting
+GROUP PASS G4 liquidity_gate_pvp
+GROUP PASS G5 reversal_outbox_append_only
+GROUP FAIL G6 backfill_dual_write :: AssertionError: g6 backfill call 3: field done expected False, got True
+GROUP FAIL G7 shadow_compare :: AssertionError: g7 missing_in_legacy mismatch not reported: [{'key': 'SG|JPY|2026-03-02', 'field': 'group', 'v3': {'count': 1, 'credit_total': 5000, 'debit_total': 5000, 'net_by_bank': {'BANK_01': 5000, 'BANK_03': -5000}, 'residual_micros': 0}, 'legacy': None}]
+GROUP PASS G8 cutover_rollback
+GRADE FAIL 6/8

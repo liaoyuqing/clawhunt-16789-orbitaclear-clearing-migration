@@ -1,0 +1,638 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.5",
+ "version": 1,
+ "metadata": {
+  "timestamp": "2026-12-26T00:00:00Z",
+  "tools": [
+   {
+    "name": "orbita-gen-provenance",
+    "version": "1"
+   }
+  ],
+  "component": {
+   "type": "application",
+   "name": "orbita-clear",
+   "version": "3.0.0",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  }
+ },
+ "components": [
+  {
+   "type": "library",
+   "name": "filippo.io/edwards25519",
+   "version": "v1.1.0",
+   "bom-ref": "go:filippo.io/edwards25519@v1.1.0",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ],
+   "purl": "pkg:golang/filippo.io/edwards25519@v1.1.0",
+   "properties": [
+    {
+     "name": "orbita:vendored",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "github.com/go-sql-driver/mysql",
+   "version": "v1.8.1",
+   "bom-ref": "go:github.com/go-sql-driver/mysql@v1.8.1",
+   "licenses": [
+    {
+     "license": {
+      "id": "MPL-2.0"
+     }
+    }
+   ],
+   "purl": "pkg:golang/github.com/go-sql-driver/mysql@v1.8.1",
+   "properties": [
+    {
+     "name": "orbita:vendored",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "github.com/jackc/pgpassfile",
+   "version": "v1.0.0",
+   "bom-ref": "go:github.com/jackc/pgpassfile@v1.0.0",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "purl": "pkg:golang/github.com/jackc/pgpassfile@v1.0.0",
+   "properties": [
+    {
+     "name": "orbita:vendored",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "github.com/jackc/pgservicefile",
+   "version": "v0.0.0-20240606120523-5a60cdf6a761",
+   "bom-ref": "go:github.com/jackc/pgservicefile@v0.0.0-20240606120523-5a60cdf6a761",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "purl": "pkg:golang/github.com/jackc/pgservicefile@v0.0.0-20240606120523-5a60cdf6a761",
+   "properties": [
+    {
+     "name": "orbita:vendored",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "github.com/jackc/pgx/v5",
+   "version": "v5.7.1",
+   "bom-ref": "go:github.com/jackc/pgx/v5@v5.7.1",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "purl": "pkg:golang/github.com/jackc/pgx/v5@v5.7.1",
+   "properties": [
+    {
+     "name": "orbita:vendored",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "github.com/jackc/puddle/v2",
+   "version": "v2.2.2",
+   "bom-ref": "go:github.com/jackc/puddle/v2@v2.2.2",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "purl": "pkg:golang/github.com/jackc/puddle/v2@v2.2.2",
+   "properties": [
+    {
+     "name": "orbita:vendored",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "github.com/klauspost/compress",
+   "version": "v1.17.2",
+   "bom-ref": "go:github.com/klauspost/compress@v1.17.2",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ],
+   "purl": "pkg:golang/github.com/klauspost/compress@v1.17.2",
+   "properties": [
+    {
+     "name": "orbita:vendored",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "github.com/nats-io/nats.go",
+   "version": "v1.37.0",
+   "bom-ref": "go:github.com/nats-io/nats.go@v1.37.0",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "purl": "pkg:golang/github.com/nats-io/nats.go@v1.37.0",
+   "properties": [
+    {
+     "name": "orbita:vendored",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "github.com/nats-io/nkeys",
+   "version": "v0.4.7",
+   "bom-ref": "go:github.com/nats-io/nkeys@v0.4.7",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "purl": "pkg:golang/github.com/nats-io/nkeys@v0.4.7",
+   "properties": [
+    {
+     "name": "orbita:vendored",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "github.com/nats-io/nuid",
+   "version": "v1.0.1",
+   "bom-ref": "go:github.com/nats-io/nuid@v1.0.1",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ],
+   "purl": "pkg:golang/github.com/nats-io/nuid@v1.0.1",
+   "properties": [
+    {
+     "name": "orbita:vendored",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "golang.org/x/crypto",
+   "version": "v0.27.0",
+   "bom-ref": "go:golang.org/x/crypto@v0.27.0",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ],
+   "purl": "pkg:golang/golang.org/x/crypto@v0.27.0",
+   "properties": [
+    {
+     "name": "orbita:vendored",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "golang.org/x/sync",
+   "version": "v0.8.0",
+   "bom-ref": "go:golang.org/x/sync@v0.8.0",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ],
+   "purl": "pkg:golang/golang.org/x/sync@v0.8.0",
+   "properties": [
+    {
+     "name": "orbita:vendored",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "golang.org/x/sys",
+   "version": "v0.25.0",
+   "bom-ref": "go:golang.org/x/sys@v0.25.0",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ],
+   "purl": "pkg:golang/golang.org/x/sys@v0.25.0",
+   "properties": [
+    {
+     "name": "orbita:vendored",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "golang.org/x/text",
+   "version": "v0.18.0",
+   "bom-ref": "go:golang.org/x/text@v0.18.0",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ],
+   "purl": "pkg:golang/golang.org/x/text@v0.18.0",
+   "properties": [
+    {
+     "name": "orbita:vendored",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "type": "container",
+   "name": "ubuntu",
+   "version": "24.04",
+   "licenses": [
+    {
+     "license": {
+      "name": "Multiple (Ubuntu package licenses)"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "orbita:source",
+     "value": "docker.io/library/ubuntu:24.04"
+    },
+    {
+     "name": "orbita:sha256",
+     "value": "sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09"
+    },
+    {
+     "name": "orbita:modified",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "container",
+   "name": "golang",
+   "version": "1.23.4",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "orbita:source",
+     "value": "https://go.dev/dl/go1.23.4.linux-amd64.tar.gz"
+    },
+    {
+     "name": "orbita:sha256",
+     "value": "6924efde5de86fe277676e929dc9917d466efa02fb934197bc2eba35d5680971"
+    },
+    {
+     "name": "orbita:modified",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "container",
+   "name": "postgresql",
+   "version": "16",
+   "licenses": [
+    {
+     "license": {
+      "name": "PostgreSQL License"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "orbita:source",
+     "value": "docker.io/library/postgres:16"
+    },
+    {
+     "name": "orbita:sha256",
+     "value": "sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a"
+    },
+    {
+     "name": "orbita:modified",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "container",
+   "name": "mariadb",
+   "version": "10.11",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "orbita:source",
+     "value": "docker.io/library/mariadb:10.11"
+    },
+    {
+     "name": "orbita:sha256",
+     "value": "sha256:c337adf7a93246ddfda55015e45c8c7a0c7cb04674e4fcde7f8c471dd4f1cf71"
+    },
+    {
+     "name": "orbita:modified",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "container",
+   "name": "nats-server",
+   "version": "2.10",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "orbita:source",
+     "value": "docker.io/library/nats:2.10-alpine"
+    },
+    {
+     "name": "orbita:sha256",
+     "value": "sha256:b83efabe3e7def1e0a4a31ec6e078999bb17c80363f881df35edc70fcb6bb927"
+    },
+    {
+     "name": "orbita:modified",
+     "value": "false"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pymysql",
+   "version": "1.1.1",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "purl": "pkg:pypi/pymysql@1.1.1"
+  },
+  {
+   "type": "library",
+   "name": "ca-certificates",
+   "licenses": [
+    {
+     "license": {
+      "name": "MPL-2.0"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "orbita:source",
+     "value": "Ubuntu 24.04 apt package, unmodified"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "curl",
+   "licenses": [
+    {
+     "license": {
+      "name": "curl"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "orbita:source",
+     "value": "Ubuntu 24.04 apt package, unmodified"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "python3",
+   "licenses": [
+    {
+     "license": {
+      "name": "PSF-2.0"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "orbita:source",
+     "value": "Ubuntu 24.04 apt package, unmodified"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "python3-pip",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "orbita:source",
+     "value": "Ubuntu 24.04 apt package, unmodified"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tzdata",
+   "licenses": [
+    {
+     "license": {
+      "name": "Public Domain"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "orbita:source",
+     "value": "Ubuntu 24.04 apt package, unmodified"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "procps",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0-or-later"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "orbita:source",
+     "value": "Ubuntu 24.04 apt package, unmodified"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "jq",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "orbita:source",
+     "value": "Ubuntu 24.04 apt package, unmodified"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "git",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0-only"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "orbita:source",
+     "value": "Ubuntu 24.04 apt package, unmodified"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "make",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-3.0-or-later"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "orbita:source",
+     "value": "Ubuntu 24.04 apt package, unmodified"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "netcat-openbsd",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "orbita:source",
+     "value": "Ubuntu 24.04 apt package, unmodified"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "postgresql-client",
+   "licenses": [
+    {
+     "license": {
+      "name": "PostgreSQL"
+     }
+    }
+   ],
+   "properties": [
+    {
+     "name": "orbita:source",
+     "value": "Ubuntu 24.04 apt package, unmodified"
+    }
+   ]
+  }
+ ]
+}

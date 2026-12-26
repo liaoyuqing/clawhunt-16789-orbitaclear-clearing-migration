@@ -1,0 +1,27 @@
+version = "1.0"
+
+[task]
+name = "orbita-clear-v3-migration"
+version = "3.0.0"
+authors = ["OrbitaClear delivery (order 16789)"]
+keywords = ["payments", "clearing", "netting", "migration", "dual-write", "cutover", "go", "postgresql", "mariadb", "nats"]
+
+[metadata]
+author_name = "OrbitaClear delivery"
+difficulty = "expert"
+category = "software-engineering"
+tags = ["ultra-long-horizon", "large-scale-migration", "payment-clearing", "settlement", "shadow-comparison", "rollback"]
+
+[verifier]
+timeout_sec = 3600.0
+
+[agent]
+timeout_sec = 14400.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 4
+memory_mb = 8192
+storage_mb = 12288
+gpus = 0
+allow_internet = true

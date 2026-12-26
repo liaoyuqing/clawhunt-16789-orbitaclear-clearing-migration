@@ -1,0 +1,9 @@
+GROUP PASS G1 day_cut_holidays
+GROUP FAIL G2 fx_versions_rounding :: AssertionError: f1 settle: expected 50, got 5050
+GROUP FAIL G3 multilateral_netting :: AssertionError: 2026-03-02:SG:JPY status: expected 'SETTLED', got 'SUSPENDED_LIQUIDITY'
+GROUP PASS G4 liquidity_gate_pvp
+GROUP PASS G5 reversal_outbox_append_only
+GROUP PASS G6 backfill_dual_write
+GROUP FAIL G7 shadow_compare :: AssertionError: shadow pass 2026-03-02 SG: expected True, got False
+GROUP PASS G8 cutover_rollback
+GRADE FAIL 5/8

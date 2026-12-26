@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "actual": "g6 passed on the live stack",
+      "expected": "G6 passes",
+      "name": "G6 legacy backfill and dual-write accounting",
+      "ok": true
+    },
+    {
+      "actual": "g7 passed on the live stack",
+      "expected": "G7 passes",
+      "name": "G7 shadow comparison against independent legacy implementation",
+      "ok": true
+    }
+  ],
+  "dep_fingerprints": {
+    "P5": "78f5c3566d586e7a7af79bf22abe08141ff534f7eb0d17217a874441ee4a2529"
+  },
+  "depends_on": [
+    "P5"
+  ],
+  "elapsed_ms": 1292,
+  "fingerprint": "f38e07aa05331c2754c98a94e5b63e39f447b273fd9d0988ee260052af06d5bb",
+  "name": "backfill_outbox_shadow",
+  "ok": true,
+  "phase": "P6",
+  "prev_fingerprint": "78f5c3566d586e7a7af79bf22abe08141ff534f7eb0d17217a874441ee4a2529",
+  "started_utc": "2026-12-26T16:51:25Z"
+}

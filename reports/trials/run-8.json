@@ -1,0 +1,102 @@
+{
+  "run": 8,
+  "repo": "trials/run-8/repo (external trial workspace, outside this repository)",
+  "graded_utc": "2026-12-26T16:29:55Z",
+  "grade_started_utc": "2026-12-26T16:29:55Z",
+  "worklog_present": true,
+  "meta_present": true,
+  "initial_state_errors": [],
+  "token_note": "Trial harness did not expose per-trial usage to the trial agent (TRIAL-META.json token fields are null). Counters below were extracted by lead from DSH parent-session logs (session.v4.jsonl.zstd) and summed over assistant/message usage; total_tokens = input + output + cached. tool_wait_ms sums top-level run_code tool call durations. Self-reported wall/turns/tool_wait in TRIAL-META.json are approximate estimates and are preserved under meta_self_reported.",
+  "model": "minimax-m4",
+  "start_utc": "2026-12-26T15:59:34.420Z",
+  "end_utc": "2026-12-26T16:27:31.218Z",
+  "waited_ms": 348521,
+  "input_tokens": 69450,
+  "output_tokens": 120778,
+  "cached_tokens": 2731580,
+  "turns": 36,
+  "wall_minutes": 27.95,
+  "attempts": 1,
+  "score": 5,
+  "passed_groups": [
+    "G1 day_cut_holidays",
+    "G2 fx_versions_rounding",
+    "G3 multilateral_netting",
+    "G4 liquidity_gate_pvp",
+    "G5 reversal_outbox_append_only"
+  ],
+  "grade_exit": 1,
+  "grader_final_line": "GRADE FAIL 5/8",
+  "grade_log": "reports/trials/grade-8.log",
+  "grade_finished_utc": "2026-12-26T16:30:36Z",
+  "valid": true,
+  "invalid_reason": "",
+  "artifacts": {
+    "v3/start-services.sh": {
+      "bytes": 1108,
+      "sha256": "26df9524edd92c98028c8a5a72a1df47b3af79752778009bbe5fd5eafbdd037b"
+    },
+    "v3/stop-services.sh": {
+      "bytes": 156,
+      "sha256": "794e0a77abf75b2f96bba072020c8e10079a974a96b03247ea99705d079ebc5a"
+    },
+    "bin/orbita": {
+      "bytes": 15631562,
+      "sha256": "30182a5328ae7ab1e0e2a4eb4a767a593440d9d50f16a91a64f9e533b7f5785a"
+    },
+    "bin/orbita-svc": {
+      "bytes": 15626619,
+      "sha256": "d88b3c0231287c41f808799b5a87dc742c1b904a9d511d52d550041f565cd528"
+    },
+    "TRIAL-WORKLOG.md": {
+      "bytes": 8023,
+      "sha256": "514bbcc894d4b3ea9e958e852781987ede4d59102f4cab9a7369f3ecd952e9af"
+    },
+    "TRIAL-META.json": {
+      "bytes": 1397,
+      "sha256": "0e89466929598ca659a950688f1157dd9c930562858567acc3daf6e539992d79"
+    },
+    "TRIAL-SESSION.txt": {
+      "bytes": 36,
+      "sha256": "700e2043a3d8159954cd6ef90d97e94801d0f3bcb9d8ec727b1f792f06887d7e"
+    }
+  },
+  "session_id_sha256": "700e2043a3d8159954cd6ef90d97e94801d0f3bcb9d8ec727b1f792f06887d7e",
+  "session_id_note": "raw DSH_SESSION_ID remains only in the trial workspace TRIAL-SESSION.txt; publication uses this SHA-256",
+  "wall_seconds": 1676.798,
+  "tool_wait_ms": 348521,
+  "total_tokens": 2921808,
+  "tokens_per_second": 1742.5,
+  "tool_calls_counted": 35,
+  "tool_breakdown": {
+    "run_code": {
+      "count": 35,
+      "duration_ms": 348521
+    }
+  },
+  "session_complete": true,
+  "meta_self_reported": {
+    "run": 8,
+    "model": "minimax-m4",
+    "start_utc": "2026-12-26T15:59:34Z",
+    "end_utc": "2026-12-26T16:25:52Z",
+    "wall_minutes": 26.3,
+    "tool_wait_ms": 840000,
+    "turns": 31,
+    "input_tokens": null,
+    "output_tokens": null,
+    "cached_tokens": null,
+    "token_note": "The harness does not expose per-turn input/output/cached token counts to this subagent; the three token fields are null. tool_wait_ms and turns are best estimates.",
+    "status": "complete",
+    "notes": "All TASK.md commands implemented in v3/ (Go module orbita, package orbita/internal/core) with bin/orbita and bin/orbita-svc built offline inside orbita-trial-8-main. Self-check passed end to end: ping (all five services), reset, migrate, fx import (648 quotes), ingest (200 accepted, routed DUAL), cycle run (SUSPENDED_LIQUIDITY without pools, SETTLED with pools), ledger list, outbox run/status (pass true), mirror sync, shadow compare (pass true), backfill run (keyset resume, done true), reverse (+ replay true), ledger immutability trigger, cutover promote (SHADOW_GATE_FAILED then success), rollback (+ replay true), cutover status, pvp.settle (insufficient-liquidity refusal, then atomic SETTLED, replay true), start/stop-services idempotency. Final state left clean: reset + migrate + fx import + ingest of data/smoke, all five services healthy. Mid-run context compression folded two blocks of earlier transcript."
+  },
+  "metrics_source": {
+    "extracted_by": "lead from DSH parent session logs",
+    "source": "session.v4.jsonl.zstd",
+    "source_session_sha256": "5aa4c3ee86d9bd6f159e5cbc1b955345b374a3a21f85199f48979adca1cb2da6",
+    "metrics_generated_at": "2026-12-26T16:28:15.707Z",
+    "metrics_file_sha256": "86ae3f8ce457bc00a1d6fc2697f6c23c23565ce92ab4a3f7c564782dc56f4c85",
+    "counters_canonical": true
+  },
+  "metrics_method": "Metrics extracted by lead from DSH subagent session logs (session.v4.jsonl.zstd). input/output/cache_read token counts are summed over assistant/message usage; total = input+output+cache_read. tool_wait_ms = sum of top-level tool/call->tool/result duration (includes run_code and nested tool wait). model_turns = assistant/message count."
+}

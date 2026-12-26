@@ -1,0 +1,9 @@
+GROUP PASS G1 day_cut_holidays
+GROUP PASS G2 fx_versions_rounding
+GROUP PASS G3 multilateral_netting
+GROUP PASS G4 liquidity_gate_pvp
+GROUP FAIL G5 reversal_outbox_append_only :: AssertionError: UPDATE on ledger_entries succeeded; append-only trigger missing
+GROUP PASS G6 backfill_dual_write
+GROUP PASS G7 shadow_compare
+GROUP PASS G8 cutover_rollback
+GRADE FAIL 7/8

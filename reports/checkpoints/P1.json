@@ -1,0 +1,29 @@
+{
+  "checks": [
+    {
+      "actual": "g1 passed on the live stack",
+      "expected": "G1 passes",
+      "name": "G1 day-cut, holiday roll and sealed-cycle roll",
+      "ok": true
+    },
+    {
+      "actual": "g2 passed on the live stack",
+      "expected": "G2 passes",
+      "name": "G2 FX version, source priority, half-even and residual",
+      "ok": true
+    }
+  ],
+  "dep_fingerprints": {
+    "P0": "c798f224b14805428276663785d855fb5138006e73418f8f7c5d23592b9a396a"
+  },
+  "depends_on": [
+    "P0"
+  ],
+  "elapsed_ms": 644,
+  "fingerprint": "0266a49fb95b67e3a8bc5533d4bbcd3415839a18117d6db5e523b68efc5fb4e6",
+  "name": "currency_fx_holidays",
+  "ok": true,
+  "phase": "P1",
+  "prev_fingerprint": "c798f224b14805428276663785d855fb5138006e73418f8f7c5d23592b9a396a",
+  "started_utc": "2026-12-26T16:51:19Z"
+}

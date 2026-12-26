@@ -1,0 +1,1 @@
+ENV PASS mariadb/pg/nats cold=3 stable=ok

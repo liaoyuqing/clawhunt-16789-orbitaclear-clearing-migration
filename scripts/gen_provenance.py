@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+# Regenerate docs/provenance.md, docs/provenance-files.json and docs/sbom.json from the working tree.
+# Run after any file change, before scripts/check_sources.py.
+import hashlib, json, os, pathlib, sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+EXCLUDE_TOP = {'reports', 'bin', '.git'}
+EXCLUDE_PARTS = {'__pycache__', '.pytest_cache'}
+EXCLUDE_REL = {'docs/provenance.md', 'docs/provenance-files.json'}
+
+MODULES = {
+    'filippo.io/edwards25519@v1.1.0': ('BSD-3-Clause', 'filippo.io/edwards25519@v1.1.0'),
+    'github.com/go-sql-driver/mysql@v1.8.1': ('MPL-2.0', 'github.com/go-sql-driver/mysql@v1.8.1'),
+    'github.com/jackc/pgpassfile@v1.0.0': ('MIT', 'github.com/jackc/pgpassfile@v1.0.0'),
+    'github.com/jackc/pgservicefile@v0.0.0-20240606120523-5a60cdf6a761': ('MIT', 'github.com/jackc/pgservicefile@v0.0.0-20240606120523-5a60cdf6a761'),
+    'github.com/jackc/pgx/v5@v5.7.1': ('MIT', 'github.com/jackc/pgx/v5@v5.7.1'),
+    'github.com/jackc/puddle/v2@v2.2.2': ('MIT', 'github.com/jackc/puddle/v2@v2.2.2'),
+    'github.com/klauspost/compress@v1.17.2': ('BSD-3-Clause', 'github.com/klauspost/compress@v1.17.2'),
+    'github.com/nats-io/nats.go@v1.37.0': ('Apache-2.0', 'github.com/nats-io/nats.go@v1.37.0'),
+    'github.com/nats-io/nkeys@v0.4.7': ('Apache-2.0', 'github.com/nats-io/nkeys@v0.4.7'),
+    'github.com/nats-io/nuid@v1.0.1': ('Apache-2.0', 'github.com/nats-io/nuid@v1.0.1'),
+    'golang.org/x/crypto@v0.27.0': ('BSD-3-Clause', 'golang.org/x/crypto@v0.27.0'),
+    'golang.org/x/sync@v0.8.0': ('BSD-3-Clause', 'golang.org/x/sync@v0.8.0'),
+    'golang.org/x/sys@v0.25.0': ('BSD-3-Clause', 'golang.org/x/sys@v0.25.0'),
+    'golang.org/x/text@v0.18.0': ('BSD-3-Clause', 'golang.org/x/text@v0.18.0'),
+}
+
+IMAGE_COMPONENTS = [
+    {'name': 'ubuntu', 'version': '24.04', 'license': 'Multiple (Ubuntu package licenses)', 'source': 'docker.io/library/ubuntu:24.04', 'sha256': 'sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09', 'modified': False},
+    {'name': 'golang', 'version': '1.23.4', 'license': 'BSD-3-Clause', 'source': 'https://go.dev/dl/go1.23.4.linux-amd64.tar.gz', 'sha256': '6924efde5de86fe277676e929dc9917d466efa02fb934197bc2eba35d5680971', 'modified': False},
+    {'name': 'postgresql', 'version': '16', 'license': 'PostgreSQL License', 'source': 'docker.io/library/postgres:16', 'sha256': 'sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a', 'modified': False},
+    {'name': 'mariadb', 'version': '10.11', 'license': 'GPL-2.0', 'source': 'docker.io/library/mariadb:10.11', 'sha256': 'sha256:c337adf7a93246ddfda55015e45c8c7a0c7cb04674e4fcde7f8c471dd4f1cf71', 'modified': False},
+    {'name': 'nats-server', 'version': '2.10', 'license': 'Apache-2.0', 'source': 'docker.io/library/nats:2.10-alpine', 'sha256': 'sha256:b83efabe3e7def1e0a4a31ec6e078999bb17c80363f881df35edc70fcb6bb927', 'modified': False},
+    {'name': 'pymysql', 'version': '1.1.1', 'license': 'MIT', 'source': 'PyPI pymysql==1.1.1', 'sha256': '', 'modified': False},
+]
+
+APT_COMPONENTS = [
+    ('ca-certificates', 'MPL-2.0'), ('curl', 'curl'), ('python3', 'PSF-2.0'), ('python3-pip', 'MIT'),
+    ('tzdata', 'Public Domain'), ('procps', 'GPL-2.0-or-later'), ('jq', 'MIT'), ('git', 'GPL-2.0-only'),
+    ('make', 'GPL-3.0-or-later'), ('netcat-openbsd', 'BSD-3-Clause'), ('postgresql-client', 'PostgreSQL'),
+]
+
+def sha(p):
+    h = hashlib.sha256()
+    with open(p, 'rb') as fh:
+        for c in iter(lambda: fh.read(65536), b''):
+            h.update(c)
+    return h.hexdigest()
+
+def module_of(rel):
+    parts = rel.split('/')
+    if len(parts) >= 4 and parts[0] == 'solution' and parts[1] == 'v3' and parts[2] == 'vendor':
+        # vendor/<module path>/<pkg>... ; match longest module path
+        candidates = sorted(MODULES, key=lambda m: -len(m.split('@')[0].split('/')))
+        for mod in candidates:
+            mpath = mod.split('@')[0]
+            prefix = 'solution/v3/vendor/' + mpath + '/'
+            if rel.startswith(prefix):
+                return mod, 'vendored upstream source (unmodified dependency)'
+        return 'unknown-module', 'vendored upstream source (unmodified dependency)'
+    if len(parts) >= 4 and parts[0] == 'environment' and parts[1] == 'bootstrap' and parts[2] == 'vendor':
+        candidates = sorted(MODULES, key=lambda m: -len(m.split('@')[0].split('/')))
+        for mod in candidates:
+            mpath = mod.split('@')[0]
+            prefix = 'environment/bootstrap/vendor/' + mpath + '/'
+            if rel.startswith(prefix):
+                return mod, 'vendored upstream source (unmodified dependency, offline build copy)'
+        return 'unknown-module', 'vendored upstream source (unmodified dependency, offline build copy)'
+    return None, None
+
+def classify(rel):
+    if rel in ('environment/bootstrap/vendor/modules.txt', 'solution/v3/vendor/modules.txt'):
+        return ('OrbitaClear delivery (self-authored)', 'generated by go mod vendor from go.mod and go.sum', 'Apache-2.0')
+    mod, src = module_of(rel)
+    if mod:
+        if mod == 'unknown-module':
+            return ('UNKNOWN', 'UNKNOWN', 'UNKNOWN')
+        lic = MODULES[mod][0]
+        return ('upstream authors of ' + mod.split('@')[0], src + '; module ' + mod, lic)
+    if rel.startswith('docs/licenses/go/'):
+        base = rel.rsplit('/', 1)[-1]
+        for mod in MODULES:
+            if base.startswith(mod.replace('/', '__').replace('@', '__') + '.LICENSE'):
+                return ('upstream authors of ' + mod.split('@')[0], 'license text copied verbatim from the Go module cache entry ' + mod, MODULES[mod][0])
+        return ('UNKNOWN', 'UNKNOWN', 'UNKNOWN')
+    if rel.startswith('docs/licenses/third-party/'):
+        base = rel.rsplit('/', 1)[-1]
+        if base == 'go-1.23.4-LICENSE':
+            return ('The Go Authors', 'license text copied verbatim from the Go 1.23.4 toolchain at /usr/local/go/LICENSE', 'BSD-3-Clause')
+        if base == 'postgresql-16-COPYRIGHT':
+            return ('PostgreSQL Global Development Group and contributors', 'license and copyright text copied verbatim from the postgres:16 image (/usr/share/doc/postgresql-16/copyright)', 'PostgreSQL License')
+        if base == 'mariadb-10.11-GPL-2.0.txt':
+            return ('MariaDB contributors and Free Software Foundation', 'GNU GPL version 2 text copied verbatim from the mariadb:10.11 image (/usr/share/common-licenses/GPL-2)', 'GPL-2.0')
+        if base == 'mariadb-10.11-COPYRIGHT':
+            return ('MariaDB contributors and Debian packagers', 'copyright text copied verbatim from the mariadb:10.11 image (/usr/share/doc/mariadb-server/copyright)', 'GPL-2.0')
+        if base == 'nats-server-2.10-LICENSE-Apache-2.0.txt':
+            return ('NATS authors and contributors', 'Apache-2.0 license text matching the nats.go module license shipped in docs/licenses/go/ (nats-server is distributed under Apache-2.0)', 'Apache-2.0')
+        return ('UNKNOWN', 'UNKNOWN', 'UNKNOWN')
+    if rel.startswith('environment/data/smoke/') or rel == 'environment/data/full-manifest.json' or rel == 'environment/contract/calendars.json':
+        return ('OrbitaClear delivery (self-authored)', 'deterministic synthetic fixture generated for this task', 'Apache-2.0')
+    return ('OrbitaClear delivery (self-authored)', 'original work created for this task', 'Apache-2.0')
+
+def tracked_files():
+    out = []
+    for base, dirs, files in os.walk(ROOT):
+        rel_base = pathlib.Path(base).relative_to(ROOT).as_posix()
+        parts = [] if rel_base == '.' else rel_base.split('/')
+        if parts and parts[0] in EXCLUDE_TOP:
+            dirs[:] = []
+            continue
+        dirs[:] = [d for d in dirs if d not in EXCLUDE_PARTS and d != '.git']
+        for f in files:
+            rel = (rel_base + '/' + f) if rel_base != '.' else f
+            if rel in EXCLUDE_REL:
+                continue
+            if rel.endswith('.pyc'):
+                continue
+            out.append(rel)
+    return sorted(out)
+
+def main():
+    # CycloneDX 1.5 SBOM (written before the file manifest so docs/sbom.json is itself listed)
+    components = []
+    for m, v in MODULES.items():
+        mpath, mver = m.split('@')[0], m.split('@')[-1]
+        components.append({'type': 'library', 'name': mpath, 'version': mver, 'bom-ref': 'go:' + mpath + '@' + mver, 'licenses': [{'license': {'id': v[0]}}], 'purl': 'pkg:golang/' + mpath + '@' + mver, 'properties': [{'name': 'orbita:vendored', 'value': 'true'}]})
+    for c in IMAGE_COMPONENTS:
+        if c['name'] == 'pymysql':
+            components.append({'type': 'library', 'name': 'pymysql', 'version': '1.1.1', 'licenses': [{'license': {'id': 'MIT'}}], 'purl': 'pkg:pypi/pymysql@1.1.1'})
+        else:
+            components.append({'type': 'container', 'name': c['name'], 'version': c['version'], 'licenses': [{'license': {'name': c['license']}}], 'properties': [{'name': 'orbita:source', 'value': c['source']}, {'name': 'orbita:sha256', 'value': c['sha256']}, {'name': 'orbita:modified', 'value': 'false'}]})
+    for a, b in APT_COMPONENTS:
+        components.append({'type': 'library', 'name': a, 'licenses': [{'license': {'name': b}}], 'properties': [{'name': 'orbita:source', 'value': 'Ubuntu 24.04 apt package, unmodified'}]})
+    sbom = {'bomFormat': 'CycloneDX', 'specVersion': '1.5', 'version': 1, 'metadata': {'timestamp': '2026-12-26T00:00:00Z', 'tools': [{'name': 'orbita-gen-provenance', 'version': '1'}], 'component': {'type': 'application', 'name': 'orbita-clear', 'version': '3.0.0', 'licenses': [{'license': {'id': 'Apache-2.0'}}]}}, 'components': components}
+    (ROOT / 'docs' / 'sbom.json').write_text(json.dumps(sbom, indent=1) + chr(10), encoding='utf-8')
+    files = {}
+    for rel in tracked_files():
+        author, source, lic = classify(rel)
+        if 'UNKNOWN' in (author, source, lic):
+            print('UNCLASSIFIED ' + rel); return 1
+        files[rel] = {'author': author, 'source': source, 'license': lic, 'sha256': sha(ROOT / rel), 'bytes': (ROOT / rel).stat().st_size}
+    doc = {'schema': 'orbita-clear-provenance/1', 'self_license': 'Apache-2.0', 'generated_by': 'scripts/gen_provenance.py', 'modules': {m: {'version': m.split('@')[-1], 'path': m.split('@')[0], 'license': v[0], 'license_file': 'docs/licenses/go/' + m.replace('/', '__').replace('@', '__') + '.LICENSE'} for m, v in MODULES.items()}, 'images': IMAGE_COMPONENTS, 'apt': [{'name': a, 'license': b} for a, b in APT_COMPONENTS], 'files': files}
+    (ROOT / 'docs' / 'provenance-files.json').write_text(json.dumps(doc, indent=1, sort_keys=True) + chr(10), encoding='utf-8')
+    lines = []
+    lines += ['# OrbitaClear provenance, licenses and authorization', '', 'This document is generated by `scripts/gen_provenance.py` and verified by `scripts/check_sources.py`.', 'Every delivered file except evidence under `reports/` and build outputs under `bin/` is listed below', 'with its author, source and license, and its SHA-256 at packaging time. The same data is available', 'as machine-readable JSON in `docs/provenance-files.json`; the component inventory is `docs/sbom.json`.', '']
+    lines += ['## 1. All data is synthetic', '', '- All jurisdictions, banks, calendars, holidays, FX quotes, instructions and balances are fictional or', '  generated. Jurisdiction codes are used only as labels for synthetic calendars; holiday entries are', '  test fixtures and do not assert real market calendars.', '- `environment/data/generate.py` is deterministic: `--scale smoke --seed 20260302` reproduces 200', '  instructions over 5 days; `--scale full --seed 20260302` reproduces 3,200,000 instructions over', '  60 days with SHA-256 recorded in `environment/data/full-manifest.json`. The full dataset is not', '  stored in the repository; it is regenerated from the seed.', '- No real customer data, production credentials, personal information, secrets or third-party', '  restricted material are included. Database passwords in `environment/docker-compose.yaml` are', '  local throwaway credentials for containers that publish no ports.', '']
+    lines += ['## 2. Self-authored material and authorization', '', 'All material created for this task (task statement, contract, generator, legacy monolith, reference', 'solution v3, black-box tests, verifier harness, mutation and trial tooling, milestone checkpoints', 'and documentation) is original work by the OrbitaClear delivery (order 16789) and is released under', 'the **Apache License, Version 2.0** (full text in `LICENSE`, attribution in `NOTICE`).', '', 'Grant: the customer and the platform receive a perpetual, worldwide, non-exclusive, royalty-free,', 'irrevocable license to use, reproduce, modify, prepare derivative works, distribute, sublicense,', 'and use the material for AI training, evaluation and benchmarking, under the terms of Apache-2.0.', '']
+    lines += ['## 3. Third-party open-source dependencies (unmodified)', '', 'The following Go modules are vendored unmodified into the reference module and/or the offline build', 'bootstrap under `environment/bootstrap/`. License texts are included under `docs/licenses/go/`.', 'Sources: the Go module proxy cache for the exact module versions named below.', '', '| Module | Version | License | License file |', '|--------|---------|---------|--------------|']
+    for m, v in MODULES.items():
+        lines.append('| %s | %s | %s | `%s` |' % (m.split('@')[0], m.split('@')[-1], v[0], 'docs/licenses/go/' + m.replace('/', '__').replace('@', '__') + '.LICENSE'))
+    lines += ['', 'Runtime images and toolchains (used as dependencies only; not modified or redistributed in', 'source form here; Docker image digests and the Go tarball hash pin the exact artifacts):', '', '| Component | Version | License | Pinned artifact | Modified |', '|-----------|---------|---------|-----------------|----------|']
+    for c in IMAGE_COMPONENTS:
+        lines.append('| %s | %s | %s | `%s` %s | no |' % (c['name'], c['version'], c['license'], c['source'], c['sha256']))
+    lines += ['', 'OS packages installed in `environment/Dockerfile` via apt (unmodified distribution packages):', '']
+    for a, b in APT_COMPONENTS:
+        lines.append('- `%s` (%s)' % (a, b))
+    lines += ['', 'License and copyright texts for the runtime images and toolchains are included verbatim under', '`docs/licenses/third-party/`: `go-1.23.4-LICENSE` (BSD-3-Clause), `postgresql-16-COPYRIGHT`', '(PostgreSQL License), `mariadb-10.11-GPL-2.0.txt` and `mariadb-10.11-COPYRIGHT` (GPL-2.0),', 'and `nats-server-2.10-LICENSE-Apache-2.0.txt` (Apache-2.0).', '', 'The Python monolith, generator and verifier use `pymysql==1.1.1` (MIT) pinned in the Dockerfile.', 'Go dependencies are recorded in `solution/v3/go.mod` and `environment/bootstrap/go.mod`.', '']
+    lines += ['## 4. File-level provenance', '', 'Columns: path, author, source, license, SHA-256. Entries under `solution/v3/vendor/` and', '`environment/bootstrap/vendor/` are upstream module files copied unmodified by `go mod vendor`.', '', '| Path | Author | Source | License | SHA-256 |', '|------|--------|--------|---------|---------|']
+    for rel in sorted(files):
+        r = files[rel]
+        author = r['author'].replace('|', '/')
+        source = r['source'].replace('|', '/')
+        lines.append('| `%s` | %s | %s | %s | `%s` |' % (rel, author, source, r['license'], r['sha256']))
+    lines += ['', '`docs/provenance.md` itself and `docs/provenance-files.json` are the narrative and the manifest,', 'so they are not listed inside themselves; their hashes are recorded under `reports/ac6/`.', '']
+    (ROOT / 'docs' / 'provenance.md').write_text(chr(10).join(lines) + chr(10), encoding='utf-8')
+    print('PROVENANCE GENERATED files=%d modules=%d images=%d apt=%d' % (len(files), len(MODULES), len(IMAGE_COMPONENTS), len(APT_COMPONENTS)))
+    return 0
+
+if __name__ == '__main__':
+    sys.exit(main())

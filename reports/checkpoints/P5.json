@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "actual": "g5 passed on the live stack",
+      "expected": "G5 passes",
+      "name": "G5 append-only ledger, reversal chain, outbox idempotency and crash recovery",
+      "ok": true
+    }
+  ],
+  "dep_fingerprints": {
+    "P4": "3c032b31a5e6c9cbc2beabd916823560e0e0ae5abc3ee5a30ebd52e54bc6980b"
+  },
+  "depends_on": [
+    "P4"
+  ],
+  "elapsed_ms": 3979,
+  "fingerprint": "78f5c3566d586e7a7af79bf22abe08141ff534f7eb0d17217a874441ee4a2529",
+  "name": "ledger_idempotency_reversal",
+  "ok": true,
+  "phase": "P5",
+  "prev_fingerprint": "3c032b31a5e6c9cbc2beabd916823560e0e0ae5abc3ee5a30ebd52e54bc6980b",
+  "started_utc": "2026-12-26T16:51:21Z"
+}

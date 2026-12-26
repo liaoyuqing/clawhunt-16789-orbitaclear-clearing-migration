@@ -1,0 +1,1 @@
+APPLIED m22 rollback no longer requires v3 ledger entries in the legacy mirror file=internal/orbita/shadow.go

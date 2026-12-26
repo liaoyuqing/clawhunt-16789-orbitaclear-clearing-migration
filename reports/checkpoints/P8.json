@@ -1,0 +1,97 @@
+{
+  "checks": [
+    {
+      "actual": "P0..P7 JSON checkpoints all present and ok",
+      "expected": "condition holds",
+      "name": "all earlier milestone checkpoints are present and green",
+      "ok": true
+    },
+    {
+      "actual": "phases.md + dependency-graph.svg present",
+      "expected": "condition holds",
+      "name": "phases.md and dependency-graph.svg describe the nine phases",
+      "ok": true
+    },
+    {
+      "actual": "TESTS INTEGRITY OK files=2 mutants=22",
+      "expected": "condition holds",
+      "name": "frozen test manifest matches tests/ and covers 22 mutants across G1..G8",
+      "ok": true
+    },
+    {
+      "actual": "/repo/reports/ac1/check-env.log",
+      "expected": "condition holds",
+      "name": "AC1 environment evidence recorded",
+      "ok": true
+    },
+    {
+      "actual": "/repo/reports/ac2/grade-reference.log",
+      "expected": "condition holds",
+      "name": "AC2 reference grade evidence recorded",
+      "ok": true
+    },
+    {
+      "actual": "/repo/reports/ac2/grade-empty.log",
+      "expected": "condition holds",
+      "name": "AC2 empty submission grade evidence recorded",
+      "ok": true
+    },
+    {
+      "actual": "MUTATION PASS killed=22/22 timeouts=0; KILLED lines=22",
+      "expected": "condition holds",
+      "name": "AC3 mutation summary contains 22 killed mutants and zero timeouts",
+      "ok": true
+    },
+    {
+      "actual": "trials=9 (6 light + 3 flagship) each with UTC timing, waited_ms, token counters, attempts and score",
+      "expected": "condition holds",
+      "name": "AC5 nine real trials recorded (6 light + 3 flagship)",
+      "ok": true
+    },
+    {
+      "actual": "probes=7 probes_blocked=7",
+      "expected": "condition holds",
+      "name": "AC5 seven anti-cheat probes recorded as blocked",
+      "ok": true
+    },
+    {
+      "actual": "PROVENANCE PASS; docs/provenance.md exists",
+      "expected": "condition holds",
+      "name": "AC6 provenance gate passes",
+      "ok": true
+    },
+    {
+      "actual": "solution-body.md, assets.json, REVIEW.md present",
+      "expected": "condition holds",
+      "name": "packaged delivery has solution-body, assets and review",
+      "ok": true
+    }
+  ],
+  "dep_fingerprints": {
+    "P0": "c798f224b14805428276663785d855fb5138006e73418f8f7c5d23592b9a396a",
+    "P1": "0266a49fb95b67e3a8bc5533d4bbcd3415839a18117d6db5e523b68efc5fb4e6",
+    "P2": "75f59d51a2f739654ea5b7be5ac3f550f04ff390ee30c705155eb4eb5707938f",
+    "P3": "b830ee55eb2ac2bdd3e955b28cf9b140b3a7254d0053211b4554573ad575a5c5",
+    "P4": "3c032b31a5e6c9cbc2beabd916823560e0e0ae5abc3ee5a30ebd52e54bc6980b",
+    "P5": "78f5c3566d586e7a7af79bf22abe08141ff534f7eb0d17217a874441ee4a2529",
+    "P6": "f38e07aa05331c2754c98a94e5b63e39f447b273fd9d0988ee260052af06d5bb",
+    "P7": "5a53d4a1c6c070d6d3845aa67935a50f046e8592198236a8761579ac2b4e03a2"
+  },
+  "depends_on": [
+    "P0",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7"
+  ],
+  "elapsed_ms": 135,
+  "fingerprint": "321dd3c52c697b8923f0d685700d8d19d4d65d0fe081a0fbf9e39abce4a4a7e0",
+  "name": "grading_mutation_trials_audit_packaging",
+  "ok": true,
+  "phase": "P8",
+  "prev_fingerprint": "5a53d4a1c6c070d6d3845aa67935a50f046e8592198236a8761579ac2b4e03a2",
+  "started_utc": "2026-12-26T16:51:28Z"
+}

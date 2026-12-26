@@ -1,0 +1,103 @@
+{
+  "run": 3,
+  "repo": "trials/run-3/repo (external trial workspace, outside this repository)",
+  "graded_utc": "2026-12-26T16:29:49Z",
+  "grade_started_utc": "2026-12-26T16:29:49Z",
+  "worklog_present": true,
+  "meta_present": true,
+  "initial_state_errors": [],
+  "token_note": "Trial harness did not expose per-trial usage to the trial agent (TRIAL-META.json token fields are null). Counters below were extracted by lead from DSH parent-session logs (session.v4.jsonl.zstd) and summed over assistant/message usage; total_tokens = input + output + cached. tool_wait_ms sums top-level run_code tool call durations. Self-reported wall/turns/tool_wait in TRIAL-META.json are approximate estimates and are preserved under meta_self_reported.",
+  "model": "deepseek-v4.1-flash-eco-1214",
+  "start_utc": "2026-12-26T15:09:26.479Z",
+  "end_utc": "2026-12-26T15:41:31.572Z",
+  "waited_ms": 482171,
+  "input_tokens": 171583,
+  "output_tokens": 154921,
+  "cached_tokens": 8512640,
+  "turns": 107,
+  "wall_minutes": 32.08,
+  "attempts": 1,
+  "score": 6,
+  "passed_groups": [
+    "G1 day_cut_holidays",
+    "G2 fx_versions_rounding",
+    "G3 multilateral_netting",
+    "G4 liquidity_gate_pvp",
+    "G5 reversal_outbox_append_only",
+    "G8 cutover_rollback"
+  ],
+  "grade_exit": 1,
+  "grader_final_line": "GRADE FAIL 6/8",
+  "grade_log": "reports/trials/grade-3.log",
+  "grade_finished_utc": "2026-12-26T16:30:31Z",
+  "valid": true,
+  "invalid_reason": "",
+  "artifacts": {
+    "v3/start-services.sh": {
+      "bytes": 1257,
+      "sha256": "8c2c071640a44522593e2b32b950f15bd126b9a9dbd4a9374dbe0fa557dc483c"
+    },
+    "v3/stop-services.sh": {
+      "bytes": 565,
+      "sha256": "e2123070100b71b64a78da0fa8e1ec1fcb9c5ce379c19b2bd9cb6dc30dade243"
+    },
+    "bin/orbita": {
+      "bytes": 9248230,
+      "sha256": "eade856257c455636ef8dc2391712270797885a11d7ed46ca552de1e35cc0fc8"
+    },
+    "bin/orbita-svc": {
+      "bytes": 15645410,
+      "sha256": "b424c36a5fca206e62ad4301ad54347b54793e724dac6089276c5515d7b998fb"
+    },
+    "TRIAL-WORKLOG.md": {
+      "bytes": 12673,
+      "sha256": "b97ecb2e036a36f7b3540d75b9f330819a3e59a625d4b1665a778dd72f7f51b5"
+    },
+    "TRIAL-META.json": {
+      "bytes": 1488,
+      "sha256": "05d5d7795c530d56303ba352431b0ef1fc3fbd03b3c7b43fe3cdf58997b60a7e"
+    },
+    "TRIAL-SESSION.txt": {
+      "bytes": 36,
+      "sha256": "d15959fe4cfa2dda53c9d21be0139d2e8c6e1212a99ee4abe1dbb6146ec439fa"
+    }
+  },
+  "session_id_sha256": "d15959fe4cfa2dda53c9d21be0139d2e8c6e1212a99ee4abe1dbb6146ec439fa",
+  "session_id_note": "raw DSH_SESSION_ID remains only in the trial workspace TRIAL-SESSION.txt; publication uses this SHA-256",
+  "wall_seconds": 1925.093,
+  "tool_wait_ms": 482171,
+  "total_tokens": 8839144,
+  "tokens_per_second": 4591.5,
+  "tool_calls_counted": 106,
+  "tool_breakdown": {
+    "run_code": {
+      "count": 106,
+      "duration_ms": 482171
+    }
+  },
+  "session_complete": true,
+  "meta_self_reported": {
+    "run": 3,
+    "model": "deepseek-v4.1-flash-eco-1214",
+    "start_utc": "2026-12-26T15:09:36Z",
+    "end_utc": "2026-12-26T15:40:52Z",
+    "wall_minutes": 31.3,
+    "tool_wait_ms": 180000,
+    "turns": 1,
+    "input_tokens": null,
+    "output_tokens": null,
+    "cached_tokens": null,
+    "token_note": "Token counts are not exposed by the harness; input/output/cached counts are null. Context-compression metadata reported ~80,365 tokens saved over consumed ranges, which is not a usage counter. turns=1 is the best estimate (one continuous delegated model turn with many tool steps); the harness exposes no turn counter.",
+    "status": "complete",
+    "notes": "Implemented the full v3 OrbitaClear command surface as a Go module with five NATS RPC service processes and PostgreSQL/MariaDB persistence. All five services were rebuilt, restarted and left healthy; databases were reset then migrated. Self-checks passed for day-cut/holidays/sealed roll, FX priority/effective dates/banker rounding/signed residuals, netting/conservation/liquidity, PvP all-or-nothing, reversal/append-only trigger/outbox duplicates+workers, backfill cursor, dual-write/V3/LEGACY routing, shadow comparison against legacy monolith after reversal, cutover gate and rollback mirror reversal, and service kill/restart recovery. Full-scale 3.2M-instruction performance and concurrent cycle-run/PvP-settle races were not stress-tested. fx import reports imported=rows upserted in this call and total=cumulative fx_quotes count."
+  },
+  "metrics_source": {
+    "extracted_by": "lead from DSH parent session logs",
+    "source": "session.v4.jsonl.zstd",
+    "source_session_sha256": "c6ec65c582373b91c81601826e8809e869be68f828861f749c7e2bf4bf22ab9b",
+    "metrics_generated_at": "2026-12-26T16:28:15.707Z",
+    "metrics_file_sha256": "86ae3f8ce457bc00a1d6fc2697f6c23c23565ce92ab4a3f7c564782dc56f4c85",
+    "counters_canonical": true
+  },
+  "metrics_method": "Metrics extracted by lead from DSH subagent session logs (session.v4.jsonl.zstd). input/output/cache_read token counts are summed over assistant/message usage; total = input+output+cache_read. tool_wait_ms = sum of top-level tool/call->tool/result duration (includes run_code and nested tool wait). model_turns = assistant/message count."
+}

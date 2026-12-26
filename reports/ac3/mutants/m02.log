@@ -1,0 +1,9 @@
+GROUP FAIL G1 day_cut_holidays :: AssertionError: settlement_date v2: expected '2026-03-04', got '2026-03-03'
+GROUP PASS G2 fx_versions_rounding
+GROUP FAIL G3 multilateral_netting :: AssertionError: late1 seal roll date: expected '2026-03-04', got '2026-03-03'
+GROUP PASS G4 liquidity_gate_pvp
+GROUP PASS G5 reversal_outbox_append_only
+GROUP PASS G6 backfill_dual_write
+GROUP FAIL G7 shadow_compare :: AssertionError: shadow pass 2026-03-04 SG: expected True, got False
+GROUP PASS G8 cutover_rollback
+GRADE FAIL 5/8

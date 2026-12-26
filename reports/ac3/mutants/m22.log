@@ -1,0 +1,10 @@
+GROUP PASS G1 day_cut_holidays
+GROUP PASS G2 fx_versions_rounding
+GROUP PASS G3 multilateral_netting
+GROUP PASS G4 liquidity_gate_pvp
+GROUP PASS G5 reversal_outbox_append_only
+GROUP PASS G6 backfill_dual_write
+GROUP PASS G7 shadow_compare
+GROUP FAIL G8 cutover_rollback :: AssertionError: CLI should have failed: rollback --jurisdiction SG --date 2026-03-18 --key rb1 rc=0 stdout={"data":{"date":"2026-03-18","entries_reversed":0,"jurisdiction":"SG","key":"rb1","mode":"LEGACY","replay":false},"ok":true}
+
+GRADE FAIL 7/8

@@ -1,0 +1,16 @@
+== 1. provenance and source hygiene
+PROVENANCE DETAIL files=1054 modules=14 vendor_files=964 scanned=36 images=6 apt=11
+PROVENANCE PASS
+PASS check_sources.py
+== 2. task statement identity
+PASS TASK.md == environment/instruction.md bytes=29232
+== 3. python syntax
+PASS python compile 10 files (in memory, no bytecode cache)
+== 4. shell syntax
+SKIP host bash syntax check (Windows WSL stub or no bash); shell entry points are exercised inside the task container via README quick start
+== 5. compose config
+PASS docker compose config -q
+== 6. inventory
+mutants=22 provenance_files=1054 sbom_components=31
+PASS mutants == 22
+CLEAN_CHECK PASS

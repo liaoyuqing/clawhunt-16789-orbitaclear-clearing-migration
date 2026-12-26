@@ -1,0 +1,24 @@
+TESTS INTEGRITY OK files=2 mutants=22
+m01        G1   KILLED day-cut comparison drops the at-or-after-cutoff equality
+m02        G1   KILLED jurisdiction holidays are ignored in the business-day check
+m03        G1   KILLED settled cycles are no longer sealed at ingest
+m04        G2   KILLED banker's rounding degraded to ties-away rounding
+m05        G2   KILLED quote-source priority tie-break reversed
+m06        G2   KILLED currency minor-unit exponent adjustment ignored
+m07        G3   KILLED netting uses raw source amounts instead of FX-converted settlement amounts
+m08        G3   KILLED pool usage is consumed from credit banks instead of debit banks
+m09        G3   KILLED outbox settlement amount uses the signed debit net
+m10        G4   KILLED available liquidity ignores reserves and encumbrances
+m11        G4   KILLED cross-currency PvP settles even when one leg is short
+m12        G4   KILLED already-settled PvP group replay flag cleared
+m13        G5   KILLED reversal entries duplicate the original sign instead of equal-and-opposite
+m14        G5   KILLED append-only ledger trigger degrades to a no-op
+m15        G5   KILLED outbox pass ignores extra consumer rows
+m16        G6   KILLED dual-write to the legacy MariaDB table is skipped
+m17        G6   KILLED backfill done flag is set when the last batch was full
+m18        G6   KILLED backfill restarts its keyset from the beginning each batch
+m19        G7   KILLED shadow projection also filters on requested_date instead of the shadow day
+m20        G7   KILLED shadow comparison always reports overall pass
+m21        G8   KILLED cutover gate ignores the minimum of ten compared groups
+m22        G8   KILLED rollback no longer requires v3 ledger entries in the legacy mirror
+MUTATION PASS killed=22/22 timeouts=0

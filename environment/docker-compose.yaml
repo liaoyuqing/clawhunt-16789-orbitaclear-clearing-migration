@@ -1,0 +1,80 @@
+name: orbita-clear
+
+services:
+  main:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APT_MIRROR: ${ORBITA_APT_MIRROR:-}
+        GO_TARBALL_URL: ${ORBITA_GO_TARBALL_URL:-https://go.dev/dl/go1.23.4.linux-amd64.tar.gz}
+    image: orbita-clear/main:local
+    working_dir: /app/orbita
+    command: ["sleep", "infinity"]
+    environment:
+      ORBITA_PG_DSN: postgres://orbita:test@postgres:5432/orbita?sslmode=disable
+      ORBITA_MYSQL_DSN: orbita:test@tcp(mariadb:3306)/orbita?parseTime=true&charset=utf8mb4&loc=UTC
+      ORBITA_NATS_URL: nats://nats:4222
+      ORBITA_CALENDAR: /app/orbita/contract/calendars.json
+      ORBITA_WORKSPACE: /app/orbita
+      ORBITA_LEGACY_PYTHON: python3
+      MYSQL_HOST: mariadb
+      MYSQL_PORT: "3306"
+      MYSQL_USER: orbita
+      MYSQL_PASSWORD: test
+      MYSQL_DATABASE: orbita
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mariadb:
+        condition: service_healthy
+      nats:
+        condition: service_started
+    networks:
+      - orbita
+
+  postgres:
+    image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+    environment:
+      POSTGRES_USER: orbita
+      POSTGRES_PASSWORD: test
+      POSTGRES_DB: orbita
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U orbita -d orbita"]
+      interval: 2s
+      timeout: 3s
+      retries: 40
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - orbita
+
+  mariadb:
+    image: mariadb:10.11@sha256:c337adf7a93246ddfda55015e45c8c7a0c7cb04674e4fcde7f8c471dd4f1cf71
+    environment:
+      MARIADB_USER: orbita
+      MARIADB_PASSWORD: test
+      MARIADB_ROOT_PASSWORD: orbita_root_pw
+      MARIADB_DATABASE: orbita
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+    volumes:
+      - mariadbdata:/var/lib/mysql
+    networks:
+      - orbita
+
+  nats:
+    image: nats:2.10-alpine@sha256:b83efabe3e7def1e0a4a31ec6e078999bb17c80363f881df35edc70fcb6bb927
+    command: ["-js"]
+    networks:
+      - orbita
+
+volumes:
+  pgdata:
+  mariadbdata:
+
+networks:
+  orbita:

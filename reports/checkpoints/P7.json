@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "actual": "g8 passed on the live stack",
+      "expected": "G8 passes",
+      "name": "G8 ten-day shadow gate, jurisdiction cutover and mirror-checked rollback",
+      "ok": true
+    }
+  ],
+  "dep_fingerprints": {
+    "P6": "f38e07aa05331c2754c98a94e5b63e39f447b273fd9d0988ee260052af06d5bb"
+  },
+  "depends_on": [
+    "P6"
+  ],
+  "elapsed_ms": 1894,
+  "fingerprint": "5a53d4a1c6c070d6d3845aa67935a50f046e8592198236a8761579ac2b4e03a2",
+  "name": "cutover_rollback",
+  "ok": true,
+  "phase": "P7",
+  "prev_fingerprint": "f38e07aa05331c2754c98a94e5b63e39f447b273fd9d0988ee260052af06d5bb",
+  "started_utc": "2026-12-26T16:51:26Z"
+}

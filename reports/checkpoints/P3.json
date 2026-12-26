@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "actual": "g3 passed on the live stack",
+      "expected": "G3 passes",
+      "name": "G3 multilateral netting, pool usage and seal invariance",
+      "ok": true
+    }
+  ],
+  "dep_fingerprints": {
+    "P2": "75f59d51a2f739654ea5b7be5ac3f550f04ff390ee30c705155eb4eb5707938f"
+  },
+  "depends_on": [
+    "P2"
+  ],
+  "elapsed_ms": 442,
+  "fingerprint": "b830ee55eb2ac2bdd3e955b28cf9b140b3a7254d0053211b4554573ad575a5c5",
+  "name": "netting_conservation",
+  "ok": true,
+  "phase": "P3",
+  "prev_fingerprint": "75f59d51a2f739654ea5b7be5ac3f550f04ff390ee30c705155eb4eb5707938f",
+  "started_utc": "2026-12-26T16:51:20Z"
+}

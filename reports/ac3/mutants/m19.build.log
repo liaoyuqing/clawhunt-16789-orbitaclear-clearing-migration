@@ -1,0 +1,1 @@
+APPLIED m19 shadow projection also filters on requested_date instead of the shadow day file=internal/orbita/shadow.go

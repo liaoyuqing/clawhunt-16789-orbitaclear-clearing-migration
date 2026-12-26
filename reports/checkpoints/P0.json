@@ -1,0 +1,49 @@
+{
+  "checks": [
+    {
+      "actual": "29232 bytes",
+      "expected": "condition holds",
+      "name": "TASK.md and environment/instruction.md are one document",
+      "ok": true
+    },
+    {
+      "actual": "five services and key error codes present",
+      "expected": "condition holds",
+      "name": "task contract names the five RPC services",
+      "ok": true
+    },
+    {
+      "actual": "18 jurisdictions, 9 currencies, 3 quote sources",
+      "expected": "18 jurisdictions, 9 currencies, 3 priorities",
+      "name": "calendars.json declares 18 synthetic jurisdictions and 9 currencies",
+      "ok": true
+    },
+    {
+      "actual": "smoke instructions=200",
+      "expected": "instructions=200",
+      "name": "smoke dataset manifest is present and has 200 instructions",
+      "ok": true
+    },
+    {
+      "actual": "environment has no solution/tests; solution, tests and verifier present at top level",
+      "expected": "condition holds",
+      "name": "task environment, reference solution and tests are separate trees",
+      "ok": true
+    },
+    {
+      "actual": "task.toml, Dockerfile, compose, bootstrap, legacy, generator present",
+      "expected": "condition holds",
+      "name": "Harbor metadata and build inputs are present",
+      "ok": true
+    }
+  ],
+  "dep_fingerprints": {},
+  "depends_on": [],
+  "elapsed_ms": 0,
+  "fingerprint": "c798f224b14805428276663785d855fb5138006e73418f8f7c5d23592b9a396a",
+  "name": "contract",
+  "ok": true,
+  "phase": "P0",
+  "prev_fingerprint": "",
+  "started_utc": "2026-12-26T16:51:19Z"
+}

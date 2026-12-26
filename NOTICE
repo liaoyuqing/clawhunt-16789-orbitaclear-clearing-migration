@@ -1,0 +1,22 @@
+OrbitaClear v3 migration task
+Copyright 2026 OrbitaClear delivery (order 16789)
+
+This product includes original software and documentation released under the
+Apache License, Version 2.0 (see LICENSE).
+
+Bundled third-party components (unmodified, license texts under docs/licenses/go):
+- github.com/jackc/pgx/v5 v5.7.1, github.com/jackc/pgpassfile v1.0.0,
+  github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761,
+  github.com/jackc/puddle/v2 v2.2.2 - MIT License, Copyright Jack Christensen
+- github.com/go-sql-driver/mysql v1.8.1 - Mozilla Public License 2.0
+- github.com/nats-io/nats.go v1.37.0, nkeys v0.4.7, nuid v1.0.1 - Apache License 2.0
+- github.com/klauspost/compress v1.17.2 - BSD-3-Clause
+- filippo.io/edwards25519 v1.1.0 - BSD-3-Clause
+- golang.org/x/crypto v0.27.0, x/sync v0.8.0, x/sys v0.25.0, x/text v0.18.0 - BSD-3-Clause
+
+Runtime dependencies used as separate services or tools, not modified:
+- PostgreSQL 16 (PostgreSQL License), MariaDB 10.11 (GPL-2.0), NATS 2.10 (Apache-2.0),
+  Go 1.23.4 toolchain (BSD-3-Clause), Ubuntu 24.04 base image (multiple licenses),
+  PyMySQL 1.1.1 (MIT).
+
+All datasets, jurisdictions, banks, calendars and balances in this task are synthetic.

@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "actual": "fx total=1; processed=2 accepted=1 rejected=1 routed.DUAL=2; SETTLED net BANK_01=-13500 BANK_02=13500; ledger=2",
+      "expected": "one accepted, one rejected, legacy exactly once, cycle settles",
+      "name": "P2 dedicated ingest fixture: valid cross-currency instruction, rejected self-payment, DUAL legacy write, settled two-bank credit",
+      "ok": true
+    }
+  ],
+  "dep_fingerprints": {
+    "P1": "0266a49fb95b67e3a8bc5533d4bbcd3415839a18117d6db5e523b68efc5fb4e6"
+  },
+  "depends_on": [
+    "P1"
+  ],
+  "elapsed_ms": 257,
+  "fingerprint": "75f59d51a2f739654ea5b7be5ac3f550f04ff390ee30c705155eb4eb5707938f",
+  "name": "ingest_and_dual_write",
+  "ok": true,
+  "phase": "P2",
+  "prev_fingerprint": "0266a49fb95b67e3a8bc5533d4bbcd3415839a18117d6db5e523b68efc5fb4e6",
+  "started_utc": "2026-12-26T16:51:20Z"
+}

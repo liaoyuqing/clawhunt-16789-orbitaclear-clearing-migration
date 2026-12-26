@@ -1,0 +1,9 @@
+GROUP PASS G1 day_cut_holidays
+GROUP PASS G2 fx_versions_rounding
+GROUP FAIL G3 multilateral_netting :: AssertionError: g3 expected outbox sum: expected 281845, got -281845
+GROUP FAIL G4 liquidity_gate_pvp :: AssertionError: g4 outbox sum after pvp: expected 3300000, got -3300000
+GROUP FAIL G5 reversal_outbox_append_only :: AssertionError: g5 outbox expected sum: expected 70000, got -870000
+GROUP PASS G6 backfill_dual_write
+GROUP PASS G7 shadow_compare
+GROUP PASS G8 cutover_rollback
+GRADE FAIL 5/8

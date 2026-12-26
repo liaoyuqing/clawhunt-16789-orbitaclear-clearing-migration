@@ -1,0 +1,1 @@
+APPLIED m14 append-only ledger trigger degrades to a no-op file=internal/orbita/store.go
